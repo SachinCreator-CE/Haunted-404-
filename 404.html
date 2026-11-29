@@ -1,0 +1,2269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090b">
+<meta name="robots" content="noindex">
+<title>404 · The Last Transmission</title>
+<meta name="description" content="Error 404. The page is gone, but the last broadcast from the haunted ground is still on tape. Press play.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="404 · The Last Transmission">
+<meta property="og:description" content="The page is gone. The last broadcast from the haunted ground is still on tape. Press play.">
+<meta property="og:image" content="/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2308090b'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23f0dcc0' stroke-width='4'/%3E%3Cpath d='M27 22l14 10-14 10z' fill='%23ff5a36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/match.webp" imagesrcset="/assets/match-960.webp 960w, /assets/match.webp 1672w" imagesizes="100vw">
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:dark;
+  --ink:#f5efe5; --muted:#cfc6ba; --dim:#8d8376; --paper:#f0dcc0; --ember:#efab75; --red:#ff4630; --bg:#08090b;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono","Courier New",monospace;
+  --out:cubic-bezier(.15,.7,.2,1);
+  background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;
+}
+html,body{margin:0;height:100%;background:var(--bg)}
+body{overflow:hidden}
+main{position:relative;isolation:isolate;height:100svh;overflow:hidden;background:var(--bg)}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+
+/* ===== picture ===== */
+.frame{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;z-index:0}
+.plate{position:relative;flex:none;width:max(100vw,calc(100svh * 1672 / 941));aspect-ratio:1672/941}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;will-change:transform,filter}
+.intro{transform-origin:50% 54%;opacity:0;transition:opacity .8s}
+.intro.ready{opacity:1}
+.match{position:absolute;inset:0;visibility:hidden;transform-origin:50% 62%;will-change:transform,filter}
+.aura-warp,.aura-smoke{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.aura-smoke{mix-blend-mode:normal}
+.board{position:absolute;left:37%;top:3%;width:31%;height:19%;mix-blend-mode:screen;opacity:0;pointer-events:none;background:radial-gradient(ellipse at 50% 60%,#ffb35a66,transparent 70%)}
+.live .board{animation:bulbs 3.4s infinite}
+@keyframes bulbs{0%,100%{opacity:.55}8%{opacity:.15}10%{opacity:.7}11%{opacity:.1}13%{opacity:.6}60%{opacity:.45}62%{opacity:0}64%{opacity:.6}}
+
+/* play control sitting on the ball */
+.ball{position:absolute;left:38%;top:30%;width:24%;height:46%;border:0;padding:0;background:none;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--paper)}
+.ball .disc{position:relative;width:clamp(64px,7.2vw,112px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#0a0b0dc4;border:1px solid #f0dcc0a8;backdrop-filter:blur(3px);transition:transform .3s var(--out),background .3s}
+.ball .disc::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid #ff8a3d;animation:ring 2.4s var(--out) infinite}
+.ball .disc::after{content:"";margin-left:11%;border-style:solid;border-width:clamp(11px,1.25vw,19px) 0 clamp(11px,1.25vw,19px) clamp(18px,2vw,30px);border-color:transparent transparent transparent var(--paper)}
+.ball .cue{position:absolute;top:calc(50% + clamp(40px,4.4vw,68px));font-size:clamp(9px,.75vw,11px);color:var(--paper);text-shadow:0 1px 8px #000;white-space:nowrap}
+.ball:hover .disc{transform:scale(1.08);background:#1a100bd8}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.entered .ball{display:none}
+.ballhome{position:absolute;left:50%;top:calc(53% + clamp(66px,7.4vw,112px));transform:translateX(-50%);font-size:clamp(9px,.75vw,11px);color:#17120d;text-decoration:none;white-space:nowrap;padding:8px 13px;background:var(--paper);border:1px solid var(--paper);border-radius:2px;z-index:2;box-shadow:0 4px 18px #000a}
+.lower{pointer-events:none}.lower .copy>*,.lower .ctas{pointer-events:auto}
+.ballhome:hover{background:#fff1dc}
+.entered .ballhome,.busy .ballhome{display:none}
+
+/* ===== CRT dressing (always on) ===== */
+.grain{position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:.07;pointer-events:none;mix-blend-mode:screen;image-rendering:pixelated}
+.scan{position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0000002e 2px 3px);opacity:.55}
+.vig{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 50%,#000000b0 100%)}
+.shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(#08090bd0,transparent 18%,transparent 48%,#08090bd8 74%,#08090b)}
+.embers{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.embers i{position:absolute;bottom:8%;width:2px;height:2px;border-radius:50%;background:#ffad60;box-shadow:0 0 6px #f67323;opacity:0;animation:drift 5s linear infinite}
+@keyframes drift{10%{opacity:.8}95%{opacity:0}to{transform:translate(34px,-30vh)}}
+
+/* ===== HUD ===== */
+.hud{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;padding:max(20px,env(safe-area-inset-top)) 4.5vw 0}
+.bug{display:flex;align-items:center;gap:10px}
+.mark{font:italic 400 19px/1 var(--serif);color:#f2d3ae;border:1px solid #bba584;border-radius:3px 3px 45% 45%;padding:5px 6px 6px}
+.brand{font-size:12px}
+.ch{font-size:10px;color:var(--dim);border-left:1px solid #ffffff2a;padding-left:10px}
+.right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.status{display:flex;align-items:center;gap:8px;font-size:10px;color:#e6d5bf}
+.status i{width:7px;height:7px;border-radius:50%;background:#7d7366}
+.nosig .status i{background:#c9b18f;animation:blink 1s steps(2) infinite}
+.live .status i{background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1.3s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.tc{font-size:11px;color:var(--paper);font-variant-numeric:tabular-nums;min-width:11ch;text-align:right}
+.nosig .tc{color:var(--dim)}
+.sound{font-size:10px;background:none;color:#e6d5bf;border:1px solid #ffffff33;border-radius:2px;padding:7px 9px;cursor:pointer;display:flex;gap:7px;align-items:center}
+.sound:hover{border-color:var(--paper)}
+.sound svg{width:12px;height:12px}
+
+/* ===== lower third ===== */
+.lower{position:absolute;z-index:5;left:0;right:0;bottom:38px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:0 4.5vw clamp(22px,3.5vh,40px);transition:opacity .45s,transform .7s var(--out)}
+.copy{max-width:640px}
+.kicker{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:11px;color:var(--ember)}
+.chip{background:var(--ember);color:#160f0a;padding:4px 8px;border-radius:2px}
+h1{margin:0;font:italic 400 clamp(46px,5.6vw,92px)/.95 var(--serif);letter-spacing:-.02em;position:relative}
+.nosig h1{animation:glitch 7s infinite}
+@keyframes glitch{0%,93%,100%{text-shadow:none;transform:none}94%{text-shadow:-3px 0 #ff3b2f,3px 0 #39d0ff;transform:translateX(2px)}95%{text-shadow:2px 0 #ff3b2f,-2px 0 #39d0ff;transform:translateX(-3px) skewX(-6deg)}96%{text-shadow:none;transform:none}}
+.line{margin:14px 0 0;font-size:clamp(15px,1.15vw,18px);line-height:1.5;color:var(--muted);max-width:48ch}
+.line code{font-family:var(--mono);font-size:.86em;color:var(--paper);background:#ffffff14;border:1px solid #ffffff1f;padding:1px 6px;border-radius:2px;white-space:nowrap}
+.ctas{display:flex;align-items:center;gap:14px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:22px;min-height:50px;padding:0 20px;font-size:12px;border-radius:2px;cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.primary{background:var(--paper);color:#17120d;border:1px solid var(--paper)}
+.primary:hover{background:#fff1dc}
+.primary svg{width:13px;height:13px}
+.ghost{color:#e6d5bf;border:1px solid #ffffff38;background:#08090b66}
+.ghost:hover{border-color:var(--paper);color:#fff}
+button:focus-visible,a:focus-visible{outline:2px solid #ffc27f;outline-offset:4px}
+
+/* ===== ticker ===== */
+.ticker{position:absolute;z-index:5;left:0;right:0;bottom:0;height:38px;display:flex;align-items:stretch;background:#0d0e10f2;border-top:1px solid #ffffff1a;padding-bottom:env(safe-area-inset-bottom)}
+.ticker .label{flex:none;display:flex;align-items:center;padding:0 14px 0 4.5vw;font-size:10px;color:#160f0a;background:var(--ember)}
+.live .ticker .label{background:var(--red);color:#fff}
+.ticker .track{flex:1;overflow:hidden;display:flex;align-items:center;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ticker .run{display:flex;white-space:nowrap;font-size:10.5px;color:#d8cdbf;animation:tick 48s linear infinite}
+.ticker .run span{padding-right:3em}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ===== transition layers ===== */
+.static{position:absolute;inset:0;width:100%;height:100%;z-index:8;opacity:0;pointer-events:none;image-rendering:pixelated}
+.roll{position:absolute;left:0;right:0;height:22%;z-index:8;opacity:0;pointer-events:none;background:linear-gradient(transparent,#ffffff2e,transparent)}
+.flash{position:absolute;inset:0;z-index:8;opacity:0;pointer-events:none;background:#fff6e8}
+.bars{position:absolute;inset:0;z-index:9;display:none;place-items:center;
+  background:
+   linear-gradient(90deg,#c0c0c0 0 14.28%,#c0c000 0 28.57%,#00c0c0 0 42.85%,#00c000 0 57.14%,#c000c0 0 71.42%,#c00000 0 85.71%,#0000c0 0) top/100% 68% no-repeat,
+   linear-gradient(90deg,#0000c0 0 14.28%,#131313 0 28.57%,#c000c0 0 42.85%,#131313 0 57.14%,#00c0c0 0 71.42%,#131313 0 85.71%,#c0c0c0 0) 0 68%/100% 9% no-repeat,
+   linear-gradient(90deg,#00214c 0 17.8%,#fff 0 35.7%,#32006a 0 53.5%,#131313 0 100%) bottom/100% 23% no-repeat;
+  filter:saturate(.85) contrast(1.05)}
+.bars p{margin:0;padding:14px 22px;background:#08090b;color:var(--paper);font-size:clamp(12px,1.4vw,18px);border:1px solid #ffffff30;text-align:center;line-height:1.7}
+.bars p small{display:block;color:var(--dim);font-size:.7em}
+
+.busy .lower{opacity:0;transform:translateY(26px);pointer-events:none}
+.busy .ball{pointer-events:none}
+
+/* ===== portrait / phones ===== */
+@media (max-aspect-ratio:1/1){
+  body{overflow:auto}
+  main{height:auto;min-height:100svh;display:flex;flex-direction:column}
+  .hud{position:relative;order:-1;padding-bottom:6px}
+  .ch{display:none}
+  .frame{position:relative;inset:auto;flex:none;margin-top:4svh}
+  .plate{width:146%}
+  .shade{background:linear-gradient(transparent 70%,#08090b)}
+  .lower{position:relative;bottom:auto;flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:26px;padding:22px 6vw 34px}
+  h1{font-size:clamp(48px,13vw,72px)}
+  .ctas{gap:12px}
+  .ctas .btn{flex:1;justify-content:space-between}
+  .ticker{position:relative}
+  .grain,.scan,.vig{position:fixed}
+}
+@media (max-width:420px){.brand{font-size:11px}.tc{display:none}.sound span{display:none}}
+@media (max-height:560px) and (min-aspect-ratio:1/1){.hud{padding-top:12px}.ball .cue{display:none}h1{font-size:38px}.line{font-size:14px;margin-top:6px}.kicker{margin-bottom:6px}.lower{padding-bottom:14px}}
+
+/* ===== the demon's voice ===== */
+.voice{position:absolute;z-index:7;left:50%;top:24%;transform:translateX(-50%);width:min(780px,calc(100% - 32px));text-align:center;pointer-events:none;opacity:0}
+.voice small{display:block;font-size:10px;color:#ff6a4d;opacity:.75;margin-bottom:10px}
+.voice p{margin:0;font:italic 400 clamp(28px,3.6vw,52px)/1.08 var(--serif);color:#ffc0ae;letter-spacing:.01em;text-shadow:0 0 22px #ff2a1a,0 0 4px #ff6a4d,0 2px 0 #3a0000;animation:shiver .14s steps(2) infinite}
+.voice p .vc{opacity:0}
+.voice p .vc.on{opacity:1}
+@keyframes shiver{50%{transform:translate(1px,-1px) skewX(-2deg)}}
+.gaming .voice{top:auto;bottom:calc(48px + 7vh)}
+@media (max-aspect-ratio:1/1){.gaming .voice{bottom:calc(38px + 195px)}}
+.possess{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;background:radial-gradient(ellipse 70% 65% at 50% 45%,transparent 35%,#5a0000aa 100%);mix-blend-mode:multiply}
+
+/* ===== home / back / search ===== */
+.plain{margin:12px 0 0;font-size:14px;line-height:1.5;color:#e6d5bf;max-width:52ch}
+.dym{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.dym a{color:var(--paper);text-underline-offset:3px}
+.langs{display:inline-flex;border:1px solid #ffffff2e;border-radius:2px;overflow:hidden}
+.langs button{font-size:10px;background:#08090b99;color:#cfc6ba;border:0;padding:8px 9px;cursor:pointer;letter-spacing:.08em}
+.langs button+button{border-left:1px solid #ffffff2e}
+.langs button[aria-pressed="true"]{background:var(--paper);color:#17120d}
+.entered .plain,.entered .dym{display:none}
+.blood .frame img{filter:hue-rotate(-18deg) saturate(1.35) brightness(.95)}
+.lostnav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:16px}
+.ln{font-size:10px;color:#e6d5bf;background:#08090b99;border:1px solid #ffffff2e;border-radius:2px;padding:8px 10px;text-decoration:none;cursor:pointer}
+.ln:hover{border-color:var(--paper);color:#fff}
+.ln-search{display:flex;align-items:stretch;border:1px solid #ffffff2e;border-radius:2px;background:#08090b99;overflow:hidden}
+.ln-search input{width:170px;min-width:0;background:transparent;border:0;color:var(--ink);font:13px "Helvetica Neue",Arial,sans-serif;padding:7px 10px;outline:none}
+.ln-search input::placeholder{color:var(--dim)}
+.ln-search button{font-size:9.5px;background:#ffffff14;color:#e6d5bf;border:0;border-left:1px solid #ffffff2e;padding:0 10px;cursor:pointer}
+.ln-search:focus-within{border-color:var(--paper)}
+.ln-note{flex-basis:100%;margin:0;font-size:12px;color:var(--ember)}
+@media (max-aspect-ratio:1/1){.ln-search{flex:1 1 220px}.ln-search input{width:auto;flex:1}.entered .ctas a{display:none}}
+.ghome{pointer-events:auto;font-size:10px;background:#08090b99;color:#e6d5bf;border:1px solid #ffffff33;border-radius:2px;padding:7px 9px;text-decoration:none}
+.ghome:hover{border-color:var(--paper)}
+
+/* ===== kick-off cue on the scoreboard screen ===== */
+.kcue{display:none;position:absolute;z-index:6;top:calc(70px + 3vh);right:max(4.5vw,16px);align-items:center;gap:10px;padding:10px 14px;font-size:11px;color:#17120d;background:var(--paper);border:0;border-radius:2px;cursor:pointer;box-shadow:0 0 0 0 #ff8a3d66;animation:cuepulse 2.2s infinite}
+.kcue:hover{background:#fff1dc}
+.kdot{width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #17120d}
+@keyframes cuepulse{70%{box-shadow:0 0 0 14px #ff8a3d00}100%{box-shadow:0 0 0 0 #ff8a3d00}}
+.live:not(.gaming):not(.busy) .kcue{display:flex}
+.live:not(.gaming) .frame{cursor:pointer}
+.key{font:700 9px var(--mono);letter-spacing:.08em;padding:3px 5px;border:1px solid #17120d55;border-radius:2px;margin-left:-8px}
+@media (pointer:coarse){.key{display:none}}
+@media (max-aspect-ratio:1/1){.kcue{top:calc(66px + 4svh + 82vw - 56px);right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}}
+
+/* ===== broadcast viewfinder ===== */
+.vf{--c:#f0dcc0b3;position:absolute;z-index:4;inset:calc(64px + 2vh) 3vw calc(38px + 2vh);pointer-events:none;opacity:0;transition:opacity .6s;
+  background:
+   linear-gradient(var(--c),var(--c)) left top/26px 1.5px no-repeat, linear-gradient(var(--c),var(--c)) left top/1.5px 26px no-repeat,
+   linear-gradient(var(--c),var(--c)) right top/26px 1.5px no-repeat, linear-gradient(var(--c),var(--c)) right top/1.5px 26px no-repeat,
+   linear-gradient(var(--c),var(--c)) left bottom/26px 1.5px no-repeat, linear-gradient(var(--c),var(--c)) left bottom/1.5px 26px no-repeat,
+   linear-gradient(var(--c),var(--c)) right bottom/26px 1.5px no-repeat, linear-gradient(var(--c),var(--c)) right bottom/1.5px 26px no-repeat}
+.vf span{position:absolute;right:12px;bottom:10px;font-size:9px;color:var(--c)}
+.live .vf{opacity:1}
+.live .vf span::before{content:"Cam 1 · Hollow Ground"}
+.gaming .vf{opacity:1;inset:calc(var(--gtop,64px) + 6px) 2vw calc(38px + 8px)}
+.gaming .vf span::before{content:"Cam 2 · Pitch level"}
+.busy .vf{opacity:0}
+@media (max-aspect-ratio:1/1){.live:not(.gaming) .vf{opacity:0}}
+
+/* ===== game ===== */
+[hidden]{display:none!important}
+.game{position:absolute;inset:0;z-index:1;outline:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;background:var(--bg)}
+.gcv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+.gtop{position:absolute;z-index:3;left:max(4.5vw,16px);right:max(4.5vw,16px);top:calc(var(--gtop,64px) + 14px);display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+.gboard{font-size:11px;color:#ffd39a;text-shadow:0 0 10px #ff7a1f;background:#0a0b0dcc;border:1px solid #ffffff1f;padding:7px 11px;border-radius:2px;white-space:nowrap}
+.gright{white-space:nowrap;display:flex;align-items:center;gap:16px;font-size:13px;color:var(--paper);font-variant-numeric:tabular-nums}
+.ghi{color:var(--dim)}
+.gexit{pointer-events:auto;font-size:10px;background:#08090b99;color:#e6d5bf;border:1px solid #ffffff33;border-radius:2px;padding:7px 9px;cursor:pointer}
+.gexit:hover{border-color:var(--paper)}
+.gpanel{position:absolute;z-index:3;left:50%;top:40%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 32px));text-align:center;background:#08090bd9;border:1px solid #ffffff24;padding:22px 24px 24px;backdrop-filter:blur(4px)}
+.gmsg{pointer-events:none}
+.gpanel .kicker{justify-content:center;flex-wrap:wrap}
+.gpanel h2{margin:0;font:italic 400 clamp(32px,4.4vw,58px)/1 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.gpanel .keys{margin:14px 0 0;font-size:10.5px;color:var(--muted);line-height:1.9}
+.gpanel .go-line{margin:12px 0 0;color:var(--muted);font-size:15px;line-height:1.5}
+.gpanel .ctas{justify-content:center;margin-top:18px;flex-wrap:wrap;gap:10px}
+.gpanel .btn{min-height:44px;padding:0 16px}
+.ggoal{position:absolute;z-index:3;left:50%;top:34%;transform:translate(-50%,-50%);font:italic 400 clamp(60px,10vw,140px)/1 var(--serif);color:#ffe0b0;text-shadow:0 0 30px #ff7a1f,0 0 6px #ffb35a;opacity:0;pointer-events:none;white-space:nowrap}
+.gaming .grain{opacity:.03}
+.gfull{pointer-events:auto;font-size:10px;background:#08090b99;color:#e6d5bf;border:1px solid #ffffff33;border-radius:2px;padding:7px 9px;cursor:pointer}
+.grot{display:none;position:absolute;z-index:3;left:50%;top:calc(var(--gtop,64px) + 54px);transform:translateX(-50%);margin:0;padding:8px 12px;font-size:10px;color:#17120d;background:var(--paper);border-radius:2px;white-space:nowrap;align-items:center;gap:8px;pointer-events:none;animation:rothint 6s forwards}
+.grot span{font-size:14px}
+@keyframes rothint{0%,75%{opacity:1}100%{opacity:0}}
+@media (pointer:coarse) and (max-aspect-ratio:1/1){.gaming .grot{display:flex}}
+@media (max-height:500px) and (min-aspect-ratio:1/1){.gaming .ticker{display:none}.gaming .hud{padding-top:8px}.gaming .gtop{top:calc(var(--gtop,40px) + 4px)}.gaming .vf{display:none}}
+.gaming .frame,.gaming .shade,.gaming .lower,.gaming .embers{display:none}
+@media (max-width:600px){.gboard{font-size:9.5px;padding:6px 8px}.gright{gap:10px;font-size:11px}.gexit{padding:6px 7px}}
+@media (max-aspect-ratio:1/1){main.gaming{height:100%;min-height:100svh}.gaming .ticker{margin-top:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="nosig">
+  <div class="frame">
+    <div class="plate">
+      <img class="intro" src="/assets/intro.webp" srcset="/assets/intro-960.webp 960w, /assets/intro.webp 1672w" sizes="(max-aspect-ratio:1/1) 146vw, 100vw" alt="The number 404 made from a cracked football between two rusted fours, on a burning pitch under a full moon." fetchpriority="high">
+      <div class="match" aria-hidden="true">
+        <img src="/assets/match.webp" srcset="/assets/match-960.webp 960w, /assets/match.webp 1672w" sizes="(max-aspect-ratio:1/1) 146vw, 100vw" alt="A lone player in a number 1 shirt, foot on the ball, faces eleven demon players beneath a 4–4 scoreboard.">
+        <svg class="aura-warp" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="auraFlow" filterUnits="userSpaceOnUse" x="300" y="320" width="840" height="600" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="0.011 0.028" numOctaves="1" seed="7" result="n">
+                <animate attributeName="baseFrequency" dur="9s" repeatCount="indefinite" values="0.011 0.028;0.015 0.021;0.009 0.031;0.011 0.028"/>
+              </feTurbulence>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G">
+                <animate attributeName="scale" dur="5.5s" repeatCount="indefinite" values="16;30;20;16"/>
+              </feDisplacementMap>
+            </filter>
+            <filter id="softMask" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>
+            <mask id="auraMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941">
+              <g filter="url(#softMask)">
+                <ellipse cx="715" cy="650" rx="380" ry="250" fill="#fff"/>
+                <ellipse cx="710" cy="440" rx="44" ry="50" fill="#000"/>
+                <ellipse cx="705" cy="575" rx="105" ry="128" fill="#000"/>
+                <ellipse cx="740" cy="765" rx="92" ry="118" fill="#000"/>
+              </g>
+            </mask>
+          </defs>
+          <image href="/assets/match.webp" x="0" y="0" width="1672" height="941" preserveAspectRatio="xMidYMid slice" filter="url(#auraFlow)" mask="url(#auraMask)"/>
+        </svg>
+        <canvas class="aura-smoke" aria-hidden="true"></canvas>
+      </div>
+      <div class="board" aria-hidden="true"></div>
+      <button class="ball" aria-label="Play the last transmission"><span class="disc" aria-hidden="true"></span><span class="cue mono" aria-hidden="true">Press play</span></button>
+      <a class="ballhome mono" href="/">⌂ Back to home</a>
+    </div>
+  </div>
+
+  <canvas class="grain" width="160" height="90" aria-hidden="true"></canvas>
+  <div class="scan" aria-hidden="true"></div>
+  <div class="vig" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="embers" aria-hidden="true"></div>
+
+  <header class="hud">
+    <div class="bug"><span class="mark" aria-hidden="true">DC</span><span class="brand mono">Demon Cup</span><span class="ch mono">CH 404</span></div>
+    <div class="right">
+      <span class="status mono"><i aria-hidden="true"></i><span class="status-text">No signal</span></span>
+      <span class="tc mono" aria-hidden="true">--:--:--:--</span>
+      <button class="sound mono" aria-pressed="true" aria-label="Sound">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="lower" aria-live="polite">
+    <div class="copy">
+      <p class="kicker mono"><span class="chip">404</span><span class="kick-text">Transmission lost</span></p>
+      <h1>The lost fixture</h1>
+      <p class="line"></p>
+      <p class="plain" data-t="plain">Error 404: there's no page at this address. The link may be broken, or the page may have moved.</p>
+      <p class="dym" hidden><span data-t="dym">Did you mean</span> <a href="/"></a>?</p>
+      <nav class="lostnav" aria-label="Find your way">
+        <a class="ln mono ln-home" href="/" data-t="home">⌂ Home</a>
+        <button class="ln mono ln-back" type="button" data-t="back">← Go back</button>
+        <form class="ln-search" role="search" action="/" autocomplete="off">
+          <input id="siteSearch" name="q" type="search" placeholder="Search the site" aria-label="Search the site">
+          <button class="mono" type="submit" data-t="go">Search</button>
+        </form>
+        <span class="langs" role="group" aria-label="Language"><button type="button" class="mono" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिं</button><button type="button" class="mono" data-lang="es" aria-pressed="false" lang="es">ES</button></span>
+      </nav>
+    </div>
+    <div class="ctas">
+      <a class="btn ghost mono" href="/">Back to home</a>
+      <button class="btn primary mono action"><span>Play tape</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button>
+      <button class="btn primary mono kick" hidden><span>One more kick</span><kbd class="key">Space</kbd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button>
+    </div>
+  </section>
+
+  <section class="game" hidden tabindex="-1" aria-label="One more kick: jump the tackles, slide under the bats">
+    <canvas class="gcv" aria-hidden="true"></canvas>
+    <div class="gtop mono">
+      <span class="gboard">My Team 4 – 4 Demon FC</span>
+      <span class="gright"><span class="ghi">HI 00000</span><span class="gnow">00000</span><button class="gfull mono" hidden>Full screen</button><a class="ghome mono" href="/">Home</a><button class="gexit mono">Leave</button></span>
+    </div>
+    <div class="gpanel gmsg">
+      <p class="kicker mono"><span class="chip">90+4′</span><span class="gm-kick">Stoppage time · One against eleven</span></p>
+      <h2 class="gm-title">Press Space to kick off</h2>
+      <p class="keys mono gm-keys"></p>
+    </div>
+    <div class="gpanel gover" hidden role="dialog" aria-label="Full time">
+      <p class="kicker mono"><span class="chip">404</span><span class="go-kick">Signal lost</span></p>
+      <h2 class="go-title">Tackled</h2>
+      <p class="go-line"></p>
+      <div class="ctas"><button class="btn primary mono again">Play again</button><button class="btn ghost mono copy">Copy score</button><a class="btn ghost mono go-home" href="/">Back to home</a><button class="btn ghost mono leave">Back to 404</button></div>
+    </div>
+    <div class="gpanel gwin" hidden role="dialog" aria-label="Signal restored">
+      <p class="kicker mono"><span class="chip">Full time</span><span>Signal restored</span></p>
+      <h2>The broadcast is back</h2>
+      <p class="go-line gw-line"></p>
+      <div class="ctas"><a class="btn primary mono gw-home" href="/">Take me home</a><button class="btn ghost mono gw-keep">Keep playing</button></div>
+    </div>
+    <div class="ggoal" aria-hidden="true">Goal!</div>
+    <p class="grot mono" aria-hidden="true"><span>↻</span> Turn your phone sideways for a bigger pitch</p>
+  </section>
+
+  <button class="kcue mono"><span class="kdot" aria-hidden="true"></span><span class="ktext">Press Space to kick off</span></button>
+  <div class="vf mono" aria-hidden="true"><span></span></div>
+
+  <div class="ticker mono" aria-hidden="true">
+    <div class="label">Signal lost</div>
+    <div class="track"><div class="run"></div></div>
+  </div>
+
+  <div class="possess" aria-hidden="true"></div>
+  <div class="voice" role="status" aria-live="assertive"><small class="mono">Signal intercepted · Demon FC</small><p></p></div>
+  <canvas class="static" width="200" height="112" aria-hidden="true"></canvas>
+  <div class="roll" aria-hidden="true"></div>
+  <div class="flash" aria-hidden="true"></div>
+  <div class="bars mono" aria-hidden="true"><p>End of transmission<small>Rewinding to signal lost</small></p></div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const main = $('main'), intro = $('.intro'), match = $('.match'), frame = $('.frame');
+const ball = $('.ball'), action = $('.action'), soundBtn = $('.sound');
+const staticCv = $('.static'), roll = $('.roll'), flash = $('.flash'), bars = $('.bars');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- the missing path ---------- */
+let path = location.pathname;
+if (location.protocol === 'file:' || path === '/' || /\/(index|404)(\.html)?$/.test(path)) path = '/lost-page';
+try { path = decodeURIComponent(path); } catch (e) {}
+if (path.length > 26) path = path.slice(0, 25) + '…';
+
+/* ---------- copy ---------- */
+const scenes = {
+  intro: {
+    chip: '404', kick: 'Transmission lost', h1: 'The lost fixture',
+    line: ['You were looking for ', 'path', '. The broadcast from the Hollow Ground cut out at 4–4 in stoppage time, and that page went down with it. One tape survived.'],
+    btn: 'Play the last tape', status: 'No signal', label: 'Signal lost',
+    ticker: ['Page {p} not found', 'Last signal: 90+4′, My Team 4 – 4 Demon FC', 'Floodlights still on', 'Do not adjust your set', 'One tape recovered from the stands', 'Old remotes still remember the code', 'Press play to watch the last transmission']
+  },
+  match: {
+    chip: "90+4′", kick: 'Last transmission · tape 1 of 1', h1: 'One against eleven',
+    line: ['The final frame before the signal died. The match never finished, and ', 'path', ' is still out there, past their keeper. Score three and the broadcast comes back.'],
+    btn: 'Rewind', status: 'Live · tape', label: 'Tape',
+    ticker: [(matchMedia('(pointer: coarse)').matches ? 'Tap the pitch' : 'Press Space') + ' to finish the match', 'Score three goals to restore the signal', 'Live from the Hollow Ground', 'My Team 4 – 4 Demon FC', 'Crowd attendance: 0 living', 'Searching for {p}']
+  }
+};
+const playIcon = '<path d="M6 4l14 8-14 8z" fill="currentColor"/>';
+const rewIcon = '<path d="M11 5L3 12l8 7zM21 5l-8 7 8 7z" fill="currentColor"/>';
+function setCopy(s, entered) {
+  $('.chip').textContent = s.chip;
+  $('.kick-text').textContent = s.kick;
+  $('h1').textContent = s.h1;
+  const line = $('.line'); line.textContent = '';
+  s.line.forEach(part => {
+    if (part === 'path') { const c = document.createElement('code'); c.textContent = path; line.append(c); }
+    else line.append(part);
+  });
+  action.querySelector('span').textContent = s.btn;
+  action.querySelector('svg').innerHTML = entered ? rewIcon : playIcon;
+  action.setAttribute('aria-label', entered ? 'Rewind to the 404 screen' : 'Play the last transmission');
+  action.classList.toggle('primary', !entered); action.classList.toggle('ghost', entered);
+  $('.kick').hidden = !entered;
+  $('.status-text').textContent = s.status;
+  $('.ticker .label').textContent = s.label;
+  const items = s.ticker.map(t => t.replace('{p}', path));
+  const run = $('.ticker .run'); run.textContent = '';
+  for (let k = 0; k < 2; k++) items.forEach(t => { const sp = document.createElement('span'); sp.textContent = '◆ ' + t; run.append(sp); });
+}
+function setScene(entered) {
+  main.classList.toggle('entered', entered);
+  main.classList.toggle('live', entered);
+  main.classList.toggle('nosig', !entered);
+  intro.style.visibility = entered ? 'hidden' : 'visible';
+  match.style.visibility = entered ? 'visible' : 'hidden';
+  intro.setAttribute('aria-hidden', String(entered));
+  match.setAttribute('aria-hidden', String(!entered));
+  setCopy(entered ? scenes.match : scenes.intro, entered);
+  entered ? startTC() : stopTC();
+  setAura(entered);
+}
+
+/* ---------- tape timecode ---------- */
+const tc = $('.tc'); let tcTimer = null, tcStart = 0;
+const pad = n => String(n).padStart(2, '0');
+function startTC() {
+  stopTC(); tcStart = performance.now();
+  tcTimer = setInterval(() => {
+    const f = Math.floor((performance.now() - tcStart) / 40) + (1 * 3600 + 34 * 60 + 12) * 25; // starts at 01:34:12:00
+    tc.textContent = `${pad(Math.floor(f / 90000))}:${pad(Math.floor(f / 1500) % 60)}:${pad(Math.floor(f / 25) % 60)}:${pad(f % 25)}`;
+  }, 40);
+}
+function stopTC() { clearInterval(tcTimer); tc.textContent = '--:--:--:--'; }
+
+/* ---------- the dark aura: wisps of smoke curling off the player ---------- */
+const smoke = $('.aura-smoke'), sctx = smoke.getContext('2d');
+let wisps = [], auraOn = false, auraRAF = 0, lastT = 0;
+// two soft smoke sprites, drawn once and reused every frame
+function sprite(stops) {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  stops.forEach(([o, col]) => g.addColorStop(o, col)); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return c;
+}
+const darkPuff = sprite([[0, 'rgba(14,6,22,.42)'], [.6, 'rgba(14,6,22,.16)'], [1, 'rgba(14,6,22,0)']]);
+const glowPuff = sprite([[0, 'rgba(150,80,230,.26)'], [.5, 'rgba(96,40,160,.12)'], [1, 'rgba(60,20,110,0)']]);
+const redPuff = sprite([[0, 'rgba(255,46,18,.55)'], [.5, 'rgba(180,12,8,.26)'], [1, 'rgba(90,0,0,0)']]);
+function sizeSmoke() {
+  const dpr = Math.min(devicePixelRatio || 1, 1.5);
+  smoke.width = Math.max(1, smoke.offsetWidth * dpr | 0); smoke.height = Math.max(1, smoke.offsetHeight * dpr | 0);
+}
+addEventListener('resize', () => auraOn && sizeSmoke());
+// spawn points in image pixels (1672 × 941): around the body and along the ground at his feet
+function spawn() {
+  const side = Math.random() < .5 ? -1 : 1, roll = Math.random();
+  let x, y;
+  if (roll < .45) { x = 740 + side * (90 + Math.random() * 170); y = 820 + Math.random() * 55; }        // ground, either side of the feet
+  else if (roll < .8) { x = 705 + side * (95 + Math.random() * 90); y = 520 + Math.random() * 260; }   // flanks of the body
+  else { x = 705 + side * (40 + Math.random() * 60); y = 470 + Math.random() * 60; }                   // shoulders
+  const dark = Math.random() < .55;
+  return { x, y, vx: side * (8 + Math.random() * 22), vy: -(14 + Math.random() * 26), side,
+           r: 10 + Math.random() * 16, grow: 16 + Math.random() * 22, life: 0, max: 2.4 + Math.random() * 2.6,
+           ph: Math.random() * 6.28, dark };
+}
+function auraFrame(t) {
+  if (!auraOn) return;
+  const dt = Math.min(.05, (t - (lastT || t)) / 1000); lastT = t;
+  if (typeof sampleFx === 'function') sampleFx(dt);
+  const W = smoke.width, H = smoke.height, k = W / 1672;
+  sctx.clearRect(0, 0, W, H);
+  while (wisps.length < 56) wisps.push(spawn());
+  for (let i = wisps.length - 1; i >= 0; i--) {
+    const p = wisps[i];
+    p.life += dt;
+    if (p.life > p.max) { wisps[i] = spawn(); continue; }
+    const curl = Math.sin(p.ph + p.life * 2.1) * 26;
+    p.x += (p.vx + curl * p.side * .6) * dt; p.y += p.vy * dt; p.r += p.grow * dt;
+    const u = p.life / p.max, a = Math.sin(Math.PI * u);           // fade in, then out
+    sctx.globalAlpha = a;
+    sctx.globalCompositeOperation = p.dark ? 'source-over' : 'screen';
+    const d = p.r * k * 2;
+    sctx.drawImage(p.dark ? darkPuff : glowPuff, p.x * k - d / 2, p.y * k - d / 2, d, d);
+  }
+  sctx.globalAlpha = 1; sctx.globalCompositeOperation = 'source-over';
+  auraRAF = requestAnimationFrame(auraFrame);
+}
+function setAura(on) {
+  if (reduce) on = false;
+  if (on === auraOn) return;
+  auraOn = on; cancelAnimationFrame(auraRAF);
+  if (on) { sizeSmoke(); wisps = Array.from({ length: 56 }, () => { const p = spawn(); p.life = Math.random() * p.max; return p; }); lastT = 0; auraRAF = requestAnimationFrame(auraFrame); }
+  else sctx.clearRect(0, 0, smoke.width, smoke.height);
+}
+
+/* ---------- embers ---------- */
+const embers = $('.embers');
+for (let i = 0; i < 26; i++) {
+  const e = document.createElement('i');
+  e.style.left = Math.random() * 100 + '%';
+  e.style.animationDelay = -Math.random() * 5 + 's';
+  embers.append(e);
+}
+
+/* ---------- noise: ambient grain + transition static ---------- */
+function noiseFill(cv) {
+  const c = cv.getContext('2d'), im = c.createImageData(cv.width, cv.height), d = im.data;
+  for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255 | 0; d[i] = v; d[i + 1] = v * .93; d[i + 2] = v * .86; d[i + 3] = 255; }
+  c.putImageData(im, 0, 0);
+}
+const grain = $('.grain'); let lastGrain = 0;
+function grainLoop(t) { if (t - lastGrain > 70) { noiseFill(grain); lastGrain = t; } requestAnimationFrame(grainLoop); }
+if (!reduce) requestAnimationFrame(grainLoop);
+let staticOn = false;
+function staticLoop() { if (!staticOn) return; noiseFill(staticCv); requestAnimationFrame(staticLoop); }
+function setStatic(on) { staticOn = on; if (on) staticLoop(); }
+
+/* ---------- sound (synthesised in the browser, no files) ---------- */
+let ac = null, soundOn = true;
+function audio() {
+  if (!soundOn) return null;
+  if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+  if (ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function thump() {
+  const a = audio(); if (!a) return;
+  const t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+  o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(38, t + .28);
+  g.gain.setValueAtTime(.9, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + .4);
+}
+function hiss(dur = .7, vol = .2) {
+  const a = audio(); if (!a) return;
+  const t = a.currentTime, len = a.sampleRate * dur | 0, buf = a.createBuffer(1, len, a.sampleRate), ch = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  s.buffer = buf; f.type = 'bandpass'; f.frequency.value = 2400; f.Q.value = .6;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .04);
+  g.gain.setValueAtTime(vol, t + dur - .15); g.gain.linearRampToValueAtTime(0, t + dur);
+  s.connect(f).connect(g).connect(a.destination); s.start(t);
+}
+function roar() {
+  const a = audio(); if (!a) return;
+  const t = a.currentTime, dur = 2.8, len = a.sampleRate * dur | 0, buf = a.createBuffer(1, len, a.sampleRate), ch = buf.getChannelData(0);
+  let last = 0; for (let i = 0; i < len; i++) { last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; ch[i] = last * 3.5; }
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  s.buffer = buf; f.type = 'lowpass'; f.frequency.value = 700;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.5, t + .5); g.gain.linearRampToValueAtTime(0, t + dur);
+  s.connect(f).connect(g).connect(a.destination); s.start(t);
+  const o = a.createOscillator(), lp = a.createBiquadFilter(), og = a.createGain();
+  o.type = 'sawtooth'; o.frequency.value = 46; lp.type = 'lowpass'; lp.frequency.value = 160;
+  og.gain.setValueAtTime(0, t); og.gain.linearRampToValueAtTime(.12, t + .8); og.gain.linearRampToValueAtTime(0, t + dur);
+  o.connect(lp).connect(og).connect(a.destination); o.start(t); o.stop(t + dur);
+}
+function tone(dur = .8) {           // the classic end-of-broadcast test tone
+  const a = audio(); if (!a) return;
+  const t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+  o.frequency.value = 1000; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.08, t + .02);
+  g.gain.setValueAtTime(.08, t + dur - .05); g.gain.linearRampToValueAtTime(0, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur);
+}
+soundBtn.addEventListener('click', () => {
+  soundOn = !soundOn;
+  soundBtn.setAttribute('aria-pressed', String(soundOn));
+  soundBtn.querySelector('.wave').style.display = soundOn ? '' : 'none';
+  soundBtn.querySelector('span').textContent = soundOn ? 'Sound' : 'Muted';
+});
+
+/* ---------- the demon's voice: the browser's own speech, dragged down low, over a growl ---------- */
+const voiceBox = $('.voice'), voiceText = $('.voice p'), possess = $('.possess');
+const canSpeak = 'speechSynthesis' in window;
+let demonVoice = null, lastLine = 0, lineTimers = [];
+function pickVoice() {
+  if (!canSpeak) return null;
+  const vs = speechSynthesis.getVoices(); if (!vs.length) return null;
+  const en = vs.filter(v => /^en/i.test(v.lang));
+  const deep = /(male|daniel|fred|david|alex|george|ralph|bruce|james|guy|ryan|arthur|thomas|aaron|reed|eddy|rocko)/i;
+  return en.find(v => deep.test(v.name) && !/female/i.test(v.name)) || en[0] || vs[0];
+}
+if (canSpeak) { demonVoice = pickVoice(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => { demonVoice = pickVoice(); }); }
+function growl(dur, vol = 1) {
+  const a = audio(); if (!a) return;
+  const t = a.currentTime, out = a.createGain();
+  out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(.15 * vol, t + .12);
+  out.gain.setValueAtTime(.15 * vol, t + Math.max(.2, dur - .3)); out.gain.linearRampToValueAtTime(0, t + dur);
+  const shaper = a.createWaveShaper(), curve = new Float32Array(1024);
+  for (let i = 0; i < 1024; i++) curve[i] = Math.tanh((i / 512 - 1) * 4);
+  shaper.curve = curve;
+  const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 480;
+  const trem = a.createGain(); trem.gain.value = .6;
+  const lfo = a.createOscillator(), lg = a.createGain(); lfo.frequency.value = 6.5; lg.gain.value = .4; lfo.connect(lg).connect(trem.gain);
+  [43, 64.4, 86.5].forEach(f => {
+    const o = a.createOscillator(); o.type = 'sawtooth';
+    o.frequency.setValueAtTime(f, t); o.frequency.linearRampToValueAtTime(f * .84, t + dur);
+    o.connect(shaper); o.start(t); o.stop(t + dur + .05);
+  });
+  const len = a.sampleRate * dur | 0, buf = a.createBuffer(1, len, a.sampleRate), ch = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * .5;
+  const breath = a.createBufferSource(), bp = a.createBiquadFilter(), bg = a.createGain();
+  breath.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = 850; bp.Q.value = .7; bg.gain.value = .45;
+  breath.connect(bp).connect(bg).connect(trem);
+  shaper.connect(lp).connect(trem); trem.connect(out).connect(a.destination);
+  lfo.start(t); lfo.stop(t + dur + .05); breath.start(t);
+}
+/* the monster's throat: every syllable of the line is roared through giant vowel formants */
+const VOWELS = { a: [730, 1090, 2440], e: [530, 1840, 2480], i: [300, 2200, 2950], o: [570, 840, 2410], u: [320, 870, 2240], y: [300, 2100, 2900] };
+let cave = null;
+function caveVerb(a) {                                   // a long cavern echo, generated once
+  if (cave) return cave;
+  const len = a.sampleRate * 2.8 | 0, buf = a.createBuffer(2, len, a.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+  cave = a.createConvolver(); cave.buffer = buf;
+  const wet = a.createGain(); wet.gain.value = .4; cave.connect(wet).connect(a.destination);
+  return cave;
+}
+function syllables(text, rate) {
+  const out = [], base = .2 / rate;                      // seconds per syllable at this speaking rate
+  text.toLowerCase().split(/(\s+|[,.!?…]+)/).forEach(tok => {
+    if (!tok) return;
+    if (/^[,.!?…]+$/.test(tok)) { out.push({ gap: /[,]/.test(tok) ? base * .9 : base * 1.6 }); return; }
+    if (/^\s+$/.test(tok)) { out.push({ gap: base * .15 }); return; }
+    let groups = tok.match(/[aeiouy]+/g) || ['u'];
+    if (groups.length > 1 && /[^aeiou]e$/.test(tok)) groups = groups.slice(0, -1);   // silent e
+    groups.forEach(g => out.push({ v: VOWELS[g[0]] ? g[0] : 'u', d: base * (g.length > 1 ? 1.25 : 1) * (.85 + Math.random() * .35) }));
+  });
+  return out;
+}
+function monsterVoice(text, opts = {}) {
+  const a = audio(); if (!a) return 0;
+  const rate = opts.rate || .62, t0 = a.currentTime + .05, vol = opts.whisper ? .5 : 1;
+  const master = a.createGain(); master.gain.value = .42 * vol;
+  const shaper = a.createWaveShaper(), curve = new Float32Array(2048);
+  for (let i = 0; i < 2048; i++) { const x = i / 1024 - 1; curve[i] = Math.tanh(x * 6) * .9; }
+  shaper.curve = curve; shaper.oversample = '2x';
+  const tone = a.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 2600;
+  shaper.connect(tone).connect(master);
+  master.connect(a.destination); master.connect(caveVerb(a));
+
+  // the breath before it speaks
+  const pre = .55, nb = a.createBuffer(1, a.sampleRate * pre | 0, a.sampleRate), nd = nb.getChannelData(0);
+  for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  const inhale = a.createBufferSource(), ib = a.createBiquadFilter(), ig = a.createGain();
+  inhale.buffer = nb; ib.type = 'bandpass'; ib.frequency.setValueAtTime(500, t0); ib.frequency.linearRampToValueAtTime(1400, t0 + pre); ib.Q.value = 1.2;
+  ig.gain.setValueAtTime(0, t0); ig.gain.linearRampToValueAtTime(.1 * vol, t0 + pre * .8); ig.gain.linearRampToValueAtTime(0, t0 + pre);
+  inhale.connect(ib).connect(ig).connect(a.destination); inhale.start(t0);
+
+  let t = t0 + pre;
+  const start = t;
+  syllables(text, rate).forEach(s => {
+    if (s.gap) { t += s.gap; return; }
+    const d = s.d, f = VOWELS[s.v].map(x => x * .7);           // a throat half again as long as a man's
+    const pitch = (opts.whisper ? 70 : 52) * (1 + rnd(-.06, .06));
+    const env = a.createGain();
+    env.gain.setValueAtTime(0, t); env.gain.linearRampToValueAtTime(1, t + .05);
+    env.gain.setValueAtTime(1, t + d * .6); env.gain.exponentialRampToValueAtTime(.001, t + d + .12);
+    // vocal cords: two rough sawtooths a little apart, sliding down, plus a subharmonic
+    [[1, .5], [1.012, .35], [.5, .45]].forEach(([m, g]) => {
+      const o = a.createOscillator(), og = a.createGain(); o.type = 'sawtooth';
+      o.frequency.setValueAtTime(pitch * m * 1.08, t); o.frequency.exponentialRampToValueAtTime(pitch * m * .9, t + d);
+      og.gain.value = g; o.connect(og).connect(env); o.start(t); o.stop(t + d + .15);
+    });
+    // grit in the throat
+    const nl = a.createBuffer(1, a.sampleRate * (d + .15) | 0, a.sampleRate), ndd = nl.getChannelData(0);
+    for (let i = 0; i < ndd.length; i++) ndd[i] = (Math.random() * 2 - 1) * .55;
+    const ns = a.createBufferSource(); ns.buffer = nl; ns.connect(env); ns.start(t);
+    // growl flutter: ring modulation at a slow, uneven rate
+    const ring = a.createGain(); ring.gain.value = .45;
+    const lfo = a.createOscillator(), lg = a.createGain(); lfo.type = 'square'; lfo.frequency.value = rnd(24, 34); lg.gain.value = .55;
+    lfo.connect(lg).connect(ring.gain); lfo.start(t); lfo.stop(t + d + .15);
+    env.connect(ring);
+    // the vowel: three formant bands
+    f.forEach((fr, i) => {
+      const bp = a.createBiquadFilter(), bg = a.createGain();
+      bp.type = 'bandpass'; bp.frequency.value = fr; bp.Q.value = i ? 7 : 5; bg.gain.value = [3.2, 2.2, 1.1][i];
+      ring.connect(bp).connect(bg).connect(shaper);
+    });
+    t += d;
+  });
+  // the rumble under the whole line
+  const dur = t - start + .4, sub = a.createOscillator(), sg = a.createGain();
+  sub.type = 'sine'; sub.frequency.setValueAtTime(38, start); sub.frequency.linearRampToValueAtTime(30, start + dur);
+  sg.gain.setValueAtTime(0, start); sg.gain.linearRampToValueAtTime(.32 * vol, start + .2); sg.gain.setValueAtTime(.32 * vol, start + dur - .4); sg.gain.linearRampToValueAtTime(0, start + dur);
+  sub.connect(sg).connect(a.destination); sub.start(start); sub.stop(start + dur + .05);
+  return pre + (t - start);
+}
+
+function showCaption(text, ms, who) {
+  voiceBox.querySelector('small').textContent = who || 'Signal intercepted · Demon FC';
+  voiceText.textContent = '';
+  const chars = [...text].map(c => { const sp = document.createElement('span'); sp.className = 'vc'; sp.textContent = c; voiceText.append(sp); return sp; });
+  voiceBox.getAnimations().forEach(a => a.cancel());
+  voiceBox.animate([{ opacity: 0 }, { opacity: 1, offset: .06 }, { opacity: 1, offset: .86 }, { opacity: 0 }], { duration: ms + 900, fill: 'forwards' });
+  possess.animate([{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: .7, offset: .8 }, { opacity: 0 }], { duration: ms + 900 });
+  const step = Math.min(70, (ms * .7) / Math.max(1, chars.length));
+  chars.forEach((sp, i) => setTimeout(() => sp.classList.add('on'), i * step));
+}
+/* every line is a pre-rendered demon recording in assets/voice, decoded once and played through Web Audio */
+const VOICE_DIR = '/assets/voice/';
+const VOICE = {
+  'There you are. I can see you.': 'see', 'You came looking for something you lost. Everything lost ends up here.': 'page', 'Eleven of us. One of you. We never get tired.': 'captain',
+  'Too slow. Just like the last one.': 'tackle1', 'Your legs belong to us now.': 'tackle2', "Don't look at the stands.": 'tackle3', 'Your page is buried under this pitch.': 'tackle4', 'Nobody leaves the Hollow Ground.': 'tackle5',
+  'I have kept this goal for a hundred years.': 'save1', 'I can hear your heart beating.': 'save2', 'They all tried that. They all stayed.': 'save3',
+  'You will pay for that.': 'goal1', 'Two. The crowd is getting hungry.': 'goal2',
+  'Fine. Take your page.': 'win1', 'We will still be here when your screen goes dark.': 'win2',
+  'Time is up. Now you play for us. Forever.': 'timeup', 'Go, then. We will be waiting in the static.': 'timeupwon',
+  'Your soul. Give it to me.': 'soul1', 'Now. Take my power.': 'soul2',
+  'Enough. Now see what we really are.': 'evolve', 'Yes. Let the darkness in. Let it eat you.': 'consume',
+  'Behind you...': 'whisper', 'You can rewind the tape. Not us.': 'rewind', 'Leaving so soon? Keep the lights on tonight.': 'leaving'
+};
+const voiceBufs = {}; let voiceLoading = false, curVoice = null;
+function loadVoices() {
+  const a = audio(); if (!a || voiceLoading) return;
+  voiceLoading = true;
+  [...new Set(Object.values(VOICE))].forEach(id => {
+    fetch(VOICE_DIR + id + '.mp3').then(r => r.arrayBuffer())
+      .then(b => new Promise((res, rej) => a.decodeAudioData(b, res, rej)))
+      .then(buf => { voiceBufs[id] = buf; }).catch(() => {});
+  });
+}
+function playClip(id, vol = 1) {                 // a sound effect from the recordings, layered over any voice line
+  const buf = voiceBufs[id], a = soundOn && audio();
+  if (!buf || !a) return;
+  const src = a.createBufferSource(), g = a.createGain(); src.buffer = buf; g.gain.value = vol;
+  src.connect(g).connect(a.destination); src.start();
+}
+const lineMs = text => { const b = voiceBufs[VOICE[text]]; return b ? b.duration * 1000 : Math.max(1300, text.length * 80); };
+function speak(text, opts = {}) {
+  const now = performance.now();
+  if (!opts.force && now - lastLine < (opts.gap || 2600)) return;
+  lastLine = now;
+  showCaption(text, Math.max(900, lineMs(text) - 450), opts.who);
+  if (!soundOn) return;
+  const buf = voiceBufs[VOICE[text]], a = audio();
+  if (!buf || !a) return;
+  if (curVoice) try { curVoice.stop(); } catch (e) {}
+  const src = a.createBufferSource(), g = a.createGain();
+  src.buffer = buf; g.gain.value = opts.whisper ? .85 : 1;
+  src.connect(g).connect(a.destination); src.start(); curVoice = src;
+}
+function say(lines, who) {                       // a few lines in a row
+  lineTimers.forEach(clearTimeout); lineTimers = [];
+  let at = 0;
+  lines.forEach(l => { lineTimers.push(setTimeout(() => speak(l, { force: true, who }), at)); at += lineMs(l) + 250; });
+}
+const pick = arr => arr[Math.random() * arr.length | 0];
+soundBtn.addEventListener('click', () => { if (soundOn) loadVoices(); else if (curVoice) try { curVoice.stop(); } catch (e) {} });
+
+/* ---------- helpers ---------- */
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const anim = (el, frames, opts) => el.animate(frames, { fill: 'forwards', ...opts }).finished;
+const cancel = el => el.getAnimations().forEach(a => a.cancel());
+let busy = false;
+
+/* ---------- PLAY: 404 → last transmission ---------- */
+async function play() {
+  if (busy || main.classList.contains('entered')) return;
+  if (reduce) { setScene(true); focusMain(); return; }
+  busy = true; main.classList.add('busy');
+  loadVoices();
+
+  thump();                                                     // 1. the kick
+  frame.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(-7px,4px)' }, { transform: 'translate(6px,-3px)' }, { transform: 'translate(-3px,2px)' }, { transform: 'translate(0,0)' }], { duration: 320 });
+  const lunge = anim(intro, [
+    { transform: 'scale(1)', filter: 'blur(0) brightness(1)' },
+    { transform: 'scale(1.08)', filter: 'blur(0) brightness(1.05)', offset: .35 },
+    { transform: 'scale(3.4)', filter: 'blur(9px) brightness(1.9) saturate(1.4)' }
+  ], { duration: 950, easing: 'cubic-bezier(.55,0,.9,.45)' });
+
+  await wait(620);                                             // 2. the signal breaks
+  hiss(.75);
+  setStatic(true);
+  anim(staticCv, [{ opacity: 0 }, { opacity: .92 }], { duration: 220 });
+  roll.animate([{ opacity: 1, top: '-22%' }, { opacity: 1, top: '110%' }], { duration: 520, iterations: 2 });
+  await lunge;
+
+  setScene(true);                                              // 3. swap behind the static
+  const settle = anim(match, [
+    { transform: 'scale(1.35) translateY(3%)', filter: 'blur(8px) brightness(1.6) contrast(1.2)' },
+    { transform: 'scale(1.06) translateY(0)', filter: 'blur(0) brightness(1) contrast(1)', offset: .45 },
+    { transform: 'scale(1)', filter: 'blur(0) brightness(1) contrast(1)' }
+  ], { duration: 2600, easing: 'cubic-bezier(.15,.7,.2,1)' });
+  await wait(180);
+
+  roar();                                                      // 4. signal locks
+  setTimeout(() => say(['There you are. I can see you.', 'You came looking for something you lost. Everything lost ends up here.']), 1300);
+  flash.animate([{ opacity: 0 }, { opacity: .85, offset: .2 }, { opacity: 0 }], { duration: 420 });
+  await anim(staticCv, [{ opacity: .92 }, { opacity: .35, offset: .3 }, { opacity: .6, offset: .45 }, { opacity: 0 }], { duration: 650 });
+  setStatic(false);
+
+  await wait(400);                                             // 5. caption returns
+  main.classList.remove('busy');
+  await settle;
+  cancel(intro);
+  busy = false;
+  focusMain();
+}
+
+/* ---------- REWIND: CRT off → colour bars → back to 404 ---------- */
+async function rewind() {
+  if (busy || !main.classList.contains('entered')) return;
+  if (reduce) { setScene(false); focusMain(); return; }
+  busy = true; main.classList.add('busy');
+  hiss(.4, .12);
+  speak('You can rewind the tape. Not us.', { force: true });
+  await anim(frame, [
+    { transform: 'scale(1,1)', filter: 'brightness(1)' },
+    { transform: 'scale(1,.004)', filter: 'brightness(5)', offset: .6 },
+    { transform: 'scale(0,.004)', filter: 'brightness(8)' }
+  ], { duration: 460, easing: 'cubic-bezier(.6,0,.9,.5)' });
+
+  bars.style.display = 'grid';
+  bars.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120 });
+  tone(.9);
+  setScene(false);
+  cancel(match); cancel(frame);
+  await wait(1000);
+
+  hiss(.35, .14);                                              // static, then power back on
+  setStatic(true); staticCv.style.opacity = .9;
+  await wait(260);
+  bars.style.display = 'none';
+  thump();
+  frame.animate([
+    { transform: 'scale(1,.004)', filter: 'brightness(6)' },
+    { transform: 'scale(1,1)', filter: 'brightness(1.4)', offset: .45 },
+    { transform: 'scale(1,1)', filter: 'brightness(1)' }
+  ], { duration: 650, easing: 'cubic-bezier(.15,.7,.2,1)' });
+  intro.animate([{ transform: 'scale(1.1)' }, { transform: 'scale(1)' }], { duration: 1000, easing: 'cubic-bezier(.15,.7,.2,1)' });
+  await anim(staticCv, [{ opacity: .9 }, { opacity: 0 }], { duration: 380 });
+  setStatic(false); staticCv.style.opacity = ''; cancel(staticCv);
+  await wait(250);
+  main.classList.remove('busy');
+  await wait(500);
+  busy = false;
+  focusMain();
+}
+
+ball.addEventListener('click', play);
+action.addEventListener('click', () => main.classList.contains('entered') ? rewind() : play());
+
+/* =====================================================================
+   THE GAME: "One more kick", stoppage time on the haunted pitch.
+   Dribble past Demon FC, beat the antlered keeper, score three to bring the signal back.
+   Everything is drawn in code, so it keeps working with no connection.
+   ===================================================================== */
+const game = $('.game'), gcv = $('.gcv');
+let gx = gcv.getContext('2d');
+const kickBtn = $('.kick'), homeLink = $('.ctas a');
+const gWin = $('.gwin'), gNow = $('.gnow'), gHi = $('.ghi'), gBoard = $('.gboard'), gMsg = $('.gmsg'), gOver = $('.gover'), gGoal = $('.ggoal');
+const coarse = matchMedia('(pointer: coarse)').matches;
+const FIELD = 300, GROUND = 250;                 // world units: the field is 300 tall, grass line at 250
+let BONE = '#d8c6a5', FUR = '#3d2c20', FURD = '#22170f', EYE = '#ffb04a', STRIPE_A = '#5e1414', STRIPE_B = '#170909';
+const MONO = '"JetBrains Mono","Courier New",monospace';
+let V = { w: 1, h: 1, dpr: 1, s: 1, offY: 0, vw: 600 };
+let lowFx = false, fxSamples = [], fxEma = .016;
+function sampleFx(dt) {
+  if (lowFx || fxSamples.length > 90 || !dt) return;
+  fxSamples.push(dt);
+  if (fxSamples.length === 90) {
+    const avg = fxSamples.slice(20).reduce((a, b) => a + b, 0) / 70;
+    if (avg > .03) { lowFx = true; const w = $('.aura-warp'); if (w) w.style.display = 'none'; }
+  }
+}
+let G = null, gState = 'off', gRAF = 0, gLast = 0, standTile = null;
+const pad5 = n => String(Math.floor(n)).padStart(5, '0');
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+function focusMain() { (main.classList.contains('entered') ? kickBtn : action).focus({ preventScroll: true }); }
+function setTicker(label, items) {
+  $('.ticker .label').textContent = label;
+  const run = $('.ticker .run'); run.textContent = '';
+  for (let k = 0; k < 2; k++) items.forEach(t => { const sp = document.createElement('span'); sp.textContent = '◆ ' + t; run.append(sp); });
+}
+
+
+function makeStands() {
+  if (standTile || !intro.naturalWidth) return;
+  const nw = intro.naturalWidth, nh = intro.naturalHeight;
+  const sy = nh * 30 / 941, sw = nw * 400 / 1672, sh = nh * 295 / 941;
+  const c = document.createElement('canvas'); c.width = Math.round(sw * 2); c.height = Math.round(sh);
+  const x = c.getContext('2d');
+  x.drawImage(intro, 0, sy, sw, sh, 0, 0, sw, sh);
+  x.save(); x.translate(sw * 2, 0); x.scale(-1, 1); x.drawImage(intro, 0, sy, sw, sh, 0, 0, sw, sh); x.restore();
+  x.fillStyle = 'rgba(6,7,11,.16)'; x.fillRect(0, 0, c.width, c.height);
+  const gr = x.createLinearGradient(0, 0, 0, c.height * .45);   // fade the roofline into the sky
+  gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,1)');
+  x.globalCompositeOperation = 'destination-in'; x.fillStyle = gr; x.fillRect(0, 0, c.width, c.height);
+  standTile = c;
+}
+
+/* fixed decoration, laid out once and scrolled */
+const tufts = Array.from({ length: 70 }, () => ({ x: rnd(0, 640), h: rnd(3, 7), l: rnd(-2, 2), y: rnd(0, 6) }));
+const cracks = Array.from({ length: 4 }, (_, i) => ({ x: i * 280 + rnd(0, 120), w: rnd(30, 70), y: rnd(10, 36) }));
+const flames = Array.from({ length: 16 }, (_, i) => ({ x: i * 56 + rnd(0, 30), h: rnd(8, 18), p: rnd(0, 6) }));
+const boards = ['Demon Cup', 'CH 404', 'No signal', 'Hollow Ground', 'Do not adjust your set', 'Demon FC'];
+const mist = Array.from({ length: 7 }, (_, i) => ({ x: i * 110 + rnd(0, 60), y: rnd(14, 40), r: rnd(50, 80) }));
+
+/* ---------- sounds that only the game uses ---------- */
+function buzz(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
+function kickSfx() {
+  const a = audio(); if (!a) return;
+  const t = a.currentTime, o = a.createOscillator(), gn = a.createGain();
+  o.type = 'triangle'; o.frequency.setValueAtTime(320, t); o.frequency.exponentialRampToValueAtTime(110, t + .1);
+  gn.gain.setValueAtTime(.22, t); gn.gain.exponentialRampToValueAtTime(.001, t + .14);
+  o.connect(gn).connect(a.destination); o.start(t); o.stop(t + .15);
+}
+
+
+/* ---------- the pitch, in world units ---------- */
+const PITCH = { len: 1000, wid: 560, goalY: 280, goalHalf: 78 };
+const BAR_Z = 64, TOP = 66, DEPTH = .41, CLOCK = 90;   // 90 real seconds of stoppage time: 90+4:00 to 90+7:00
+const sy = y => TOP + y * DEPTH;                       // far touchline at the top, near touchline lower down
+const kz = y => .8 + .32 * y / PITCH.wid;              // nearer the camera = bigger
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+let bestGoals = 0, bestWin = 0;
+try { bestGoals = +localStorage.getItem('hkBestGoals') || 0; bestWin = +localStorage.getItem('hkBestWin') || 0; } catch (e) {}
+
+function sizeGame() {
+  const r = game.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 1.5);
+  gcv.width = Math.max(1, r.width * dpr | 0); gcv.height = Math.max(1, r.height * dpr | 0);
+  const top = $('.hud').getBoundingClientRect().bottom - r.top + 44;     // below the scoreboard row
+  const tk = $('.ticker'), tkVisible = tk.offsetParent !== null && getComputedStyle(tk).display !== 'none';
+  const bottom = tkVisible ? tk.getBoundingClientRect().top - r.top : r.height;
+  const landscapeTouch = coarse && r.width > r.height;
+  const pad = landscapeTouch ? 0 : coarse ? Math.min(170, (bottom - top) * .3) : 8;   // upright phones keep a band for thumbs
+  const avail = Math.max(140, bottom - top - pad);
+  const portrait = r.width < r.height;
+  const s = Math.min(avail / FIELD, r.width * (portrait ? 1 : .52) / FIELD);
+  V = { w: r.width, h: r.height, dpr, s, vw: r.width / s, offY: top + Math.max(0, avail - FIELD * s) * .5, ctrlY: landscapeTouch ? bottom - 64 : bottom - pad / 2, pad, overlay: landscapeTouch };
+  game.style.setProperty('--gtop', ($('.hud').getBoundingClientRect().bottom - r.top) + 'px');
+}
+addEventListener('resize', () => { if (gState !== 'off') { sizeGame(); pitchC = null; if (G) { G.cam = camTarget(); queueBakes(); } } });
+const camTarget = () => {
+  const span = PITCH.len + 230;
+  if (V.vw >= span) return -120 - (V.vw - span) / 2;
+  return clamp(G.p.x - V.vw * .38 + clamp(G.p.vx * .3, -50, 70), -120, PITCH.len + 110 - V.vw);
+};
+
+/* ---------- state ---------- */
+const HOME = [[330, 120], [330, 440], [450, 280], [560, 160], [560, 400], [680, 280], [780, 110], [780, 450], [860, 215], [860, 345]];
+const HERO_KIT = { skin: '#c99b78', skinD: '#946a50', kit: '#e8ddcb', kitD: '#b5a68f', kitDD: '#8d7f6a', sock: '#ece4d6', boot: '#111' };
+const HERO_DARK = { skin: '#4a3c58', skinD: '#30263c', kit: '#241c30', kitD: '#1a1323', kitDD: '#110c18', sock: '#2a2139', boot: '#050307' };
+const DEMON_KIT = { BONE: '#d8c6a5', FUR: '#3d2c20', FURD: '#22170f', EYE: '#ffb04a', STRIPE_A: '#5e1414', STRIPE_B: '#170909' };
+const DEMON_EVOLVED = { BONE: '#efe0c2', FUR: '#2a0f0a', FURD: '#140504', EYE: '#ff2a14', STRIPE_A: '#9a1010', STRIPE_B: '#0c0303' };
+function wearDemon(k) { ({ BONE, FUR, FURD, EYE, STRIPE_A, STRIPE_B } = k); }
+// phase 0: the match as it was · 1: Demon FC have evolved (near impossible) · 2: the aura has taken you (back to phase-0 odds)
+const PHASES = [
+  { chase: 1, windup: 1, lunge: 1, tackleR: 13, nChase: 0, kReact: 1, kDive: 1, kReach: 22, pSpeed: 1, pShot: 1 },
+  { chase: 1.45, windup: .6, lunge: 1.3, tackleR: 18, nChase: 5, kReact: .3, kDive: 1.8, kReach: 46, pSpeed: 1, pShot: 1 },
+  { chase: 1.3, windup: .85, lunge: 1.2, tackleR: 14, nChase: 5, kReact: 1, kDive: 1.05, kReach: 24, pSpeed: 1.32, pShot: 1.25 }
+];
+const D = () => PHASES[G ? G.phase : 0];
+function newGame() {
+  G = {
+    anim: 0, t: 0, goals: 0, dark: 0, eyes: false, pillar: 0, cracks: 0, writhe: 0, bars: 0, zoom: 1, lord: 0, lordRise: 0, claw: 0, soul: -1, beam: 0, hollow: 0, lift: 0, phase: 0, fails: 0, evoT: 0, evoKind: '', demonEvo: 0, heroEvo: 0, cam: 0, resetT: 0, kind: '', shotLock: 0, net: 0, shake: 0, paused: false, won: false, final: null, canRestart: false,
+    p: { x: 110, y: 280, vx: 0, vy: 0, face: 1, phase: 0, hasBall: true, charge: 0, charging: false, dead: false },
+    ball: { x: 118, y: 281, z: 0, vx: 0, vy: 0, vz: 0, rot: 0, free: false },
+    keeper: { x: 986, y: 280, ty: 280, state: 'set', t: 0, dive: 0, dir: 1 },
+    demons: HOME.map((h, i) => ({ hx: h[0], hy: h[1], x: h[0], y: h[1], vx: 0, vy: 0, state: 'hold', t: rnd(0, 3), cool: rnd(1.1, 1.8), face: 1, head: ['ram', 'antler', 'beak', 'ears'][i % 4] })),
+    parts: [], keys: { l: 0, r: 0, u: 0, d: 0 }, stick: { on: false, id: null, ox: 0, oy: 0, x: 0, y: 0 }
+  };
+  if (typeof bloodMoon !== 'undefined' && bloodMoon) { G.phase = 2; G.demonEvo = 1; G.heroEvo = 1; G.p.evo = true; }
+  G.cam = camTarget();
+  gBoard.textContent = 'My Team 4 – 4 Demon FC';
+  gNow.textContent = clockText(); gHi.textContent = 'Goals 0/3';
+  tc.textContent = '90+4′';
+}
+function clockText() {
+  const secs = 240 + Math.floor((G ? G.t : 0) * 2), m = Math.floor(secs / 60), ss = String(secs % 60).padStart(2, '0');
+  return `90+${m}:${ss}`;
+}
+function kickoff() {
+  const P = G.p, B = G.ball, K = G.keeper;
+  Object.assign(P, { x: 110, y: 280, vx: 0, vy: 0, face: 1, hasBall: true, charge: 0, charging: false, dead: false, evo: G.phase === 2 });
+  Object.assign(B, { x: 118, y: 281, z: 0, vx: 0, vy: 0, vz: 0, free: false, inNet: false });
+  Object.assign(K, { y: 280, ty: 280, state: 'set', dive: 0 });
+  G.dying = 0;
+  G.demons.forEach(d => Object.assign(d, { x: d.hx, y: d.hy, vx: 0, vy: 0, state: 'hold', cool: rnd(1.1, 1.8) }));
+  G.cam = camTarget(); G.shotLock = 0;
+  setStatic(true); staticCv.style.opacity = .5;
+  staticCv.animate([{ opacity: .5 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).finished.then(() => { setStatic(false); staticCv.style.opacity = ''; cancel(staticCv); });
+}
+
+function showReady(paused) {
+  gOver.hidden = true; gWin.hidden = true; gMsg.hidden = false;
+  $('.gm-kick').textContent = paused ? 'Paused' : 'Stoppage time · score three to restore the signal';
+  $('.gm-title').textContent = paused ? (coarse ? 'Tap to carry on' : 'Press Space to carry on') : 'Kick-off in 3';
+  if (!paused && G) G.countdown = 3.4;
+  $('.gm-keys').textContent = coarse
+    ? 'Left thumb: drag to dribble · Right thumb: hold to power a shot, let go to shoot'
+    : 'Arrows or WASD to dribble · Hold Space to power a shot, let go to shoot · Hold ↑ or ↓ as you shoot to aim for a corner';
+}
+
+/* ---------- flow: in and out of the game ---------- */
+async function enterGame() {
+  if (busy || gState !== 'off') return;
+  loadVoices();
+  lineTimers.forEach(clearTimeout); lineTimers = [];                    // the tape's lines stop when the match starts
+  busy = true; main.classList.add('busy');
+  thump(); hiss(.5, .16);
+  setStatic(true);
+  await anim(staticCv, [{ opacity: 0 }, { opacity: .92 }], { duration: 200 });
+  main.classList.add('gaming'); game.hidden = false;
+  setAura(false); stopTC();
+  makeStands(); sizeGame(); newGame(); queueBakes(); runBakes(70);
+  gState = 'ready'; showReady(false);
+  setTimeout(() => speak('Eleven of us. One of you. We never get tired.', { force: true, who: 'Demon FC · captain' }), 700);
+  $('.status-text').textContent = 'In play';
+  setTicker('In play', coarse
+    ? ['Drag with your left thumb to dribble', 'Hold Shoot, let go to shoot', 'Score three before 90+7', 'Watch for the ! before a tackle', 'Long shots get saved, get close and pick a corner']
+    : ['Arrows or WASD to dribble', 'Hold Space to power a shot', 'Hold ↑ or ↓ while shooting to pick a corner', 'Score three before 90+7', 'Watch for the ! before a tackle', 'Esc to leave the pitch']);
+  gLast = 0; cancelAnimationFrame(gRAF); gRAF = requestAnimationFrame(gLoop);
+  await wait(140);
+  await anim(staticCv, [{ opacity: .92 }, { opacity: 0 }], { duration: 450 });
+  setStatic(false); cancel(staticCv);
+  main.classList.remove('busy'); busy = false;
+  game.focus({ preventScroll: true });
+}
+async function exitGame(toIntro) {
+  if (busy || gState === 'off') return;
+  busy = true; hiss(.4, .14);
+  setStatic(true); cancel(staticCv);
+  await anim(staticCv, [{ opacity: 0 }, { opacity: .92 }], { duration: 180 });
+  gState = 'off'; cancelAnimationFrame(gRAF);
+  game.hidden = true; gOver.hidden = true; gMsg.hidden = true; gWin.hidden = true;
+  main.classList.remove('gaming');
+  cancel(match); cancel(intro); cancel(frame);
+  setScene(!toIntro);
+  if (toIntro) setTimeout(() => speak('Leaving so soon? Keep the lights on tonight.', { force: true }), 700);
+  await wait(120);
+  await anim(staticCv, [{ opacity: .92 }, { opacity: 0 }], { duration: 450 });
+  setStatic(false); cancel(staticCv);
+  busy = false; focusMain();
+}
+function start() { gState = 'run'; gMsg.hidden = true; gLast = 0; }
+function restart() {
+  if (gState !== 'over' || !G.canRestart) return;
+  setStatic(false); cancel(staticCv);
+  gOver.hidden = true; gWin.hidden = true; newGame(); start();
+  game.focus({ preventScroll: true });
+}
+function keepPlaying() { if (gState !== 'won') return; gWin.hidden = true; kickoff(); gState = 'run'; gLast = 0; game.focus({ preventScroll: true }); }
+
+/* ---------- controls ---------- */
+function inputVec() {
+  let x = G.keys.r - G.keys.l, y = G.keys.d - G.keys.u;
+  if (G.stick.on) { x = G.stick.x; y = G.stick.y; }
+  const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; }
+  return { x, y };
+}
+function pressShoot() {
+  if (gState === 'ready') { start(); return; }
+  if (gState === 'over') { restart(); return; }
+  if (gState === 'won') { keepPlaying(); return; }
+  if (gState !== 'run') return;
+  if (G.paused) { G.paused = false; gMsg.hidden = true; gLast = 0; return; }
+  if (G.p.hasBall) { G.p.charging = true; G.p.charge = 0; }
+}
+function releaseShoot() { if (G && gState === 'run' && G.p.charging) shoot(); }
+
+const KEYMAP = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd' };
+addEventListener('keydown', e => {
+  const k = e.code;
+  if (gState !== 'off') {
+    if (KEYMAP[k]) { e.preventDefault(); G.keys[KEYMAP[k]] = 1; }
+    else if (k === 'Space') { e.preventDefault(); if (!e.repeat) pressShoot(); }
+    else if (k === 'Escape') exitGame(false);
+    return;
+  }
+  if ((k === 'Space' || k === 'Enter') && !busy) {
+    const el = document.activeElement;
+    if (el === action || el === homeLink || (el && (/^(INPUT|TEXTAREA|SELECT|A)$/.test(el.tagName) || el.closest('.lostnav, .gpanel')))) return;          // a focused Rewind or Back to home keeps its own job
+    e.preventDefault();
+    main.classList.contains('entered') ? enterGame() : play();
+  }
+});
+addEventListener('keyup', e => {
+  if (!G || gState === 'off') return;
+  if (KEYMAP[e.code]) G.keys[KEYMAP[e.code]] = 0;
+  if (e.code === 'Space') releaseShoot();
+});
+let shootPtr = null;
+const local = e => { const r = gcv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+gcv.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  if (gState !== 'run' || G.paused) { pressShoot(); return; }
+  const [x, y] = local(e);
+  try { gcv.setPointerCapture(e.pointerId); } catch (err) {}
+  if (x < V.w * .5) Object.assign(G.stick, { on: true, id: e.pointerId, ox: x, oy: y, x: 0, y: 0 });
+  else { shootPtr = e.pointerId; pressShoot(); }
+});
+gcv.addEventListener('pointermove', e => {
+  if (!G || !G.stick.on || e.pointerId !== G.stick.id) return;
+  const [x, y] = local(e);
+  let dx = (x - G.stick.ox) / 46, dy = (y - G.stick.oy) / 46;
+  const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; }
+  G.stick.x = dx; G.stick.y = dy;
+});
+const liftPtr = e => {
+  if (!G) return;
+  if (G.stick.on && e.pointerId === G.stick.id) Object.assign(G.stick, { on: false, id: null, x: 0, y: 0 });
+  if (e.pointerId === shootPtr) { shootPtr = null; releaseShoot(); }
+};
+gcv.addEventListener('pointerup', liftPtr); gcv.addEventListener('pointercancel', liftPtr);
+if (coarse) $('.ktext').textContent = 'Tap to kick off';
+kickBtn.addEventListener('click', enterGame);
+/* ---------- lost in three languages ---------- */
+const I18N = {
+  en: { plain: "Error 404: there's no page at this address. The link may be broken, or the page may have moved.", home: '⌂ Home', back: '← Go back', go: 'Search', ph: 'Search the site', dym: 'Did you mean' },
+  hi: { plain: 'त्रुटि 404: इस पते पर कोई पेज नहीं है। लिंक टूटा हो सकता है, या पेज कहीं और चला गया है।', home: '⌂ होम', back: '← वापस जाएँ', go: 'खोजें', ph: 'साइट में खोजें', dym: 'क्या आप यह ढूँढ रहे थे' },
+  es: { plain: 'Error 404: no hay ninguna página en esta dirección. Puede que el enlace esté roto o que la página se haya movido.', home: '⌂ Inicio', back: '← Volver', go: 'Buscar', ph: 'Buscar en el sitio', dym: '¿Quizás buscabas' }
+};
+function setLang(l) {
+  const t = I18N[l] || I18N.en;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; el.lang = l; });
+  $('#siteSearch').placeholder = t.ph; $('#siteSearch').setAttribute('aria-label', t.ph);
+  document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  try { localStorage.setItem('hkLang', l); } catch (e) {}
+}
+document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+try { const saved = localStorage.getItem('hkLang'); if (saved && I18N[saved]) setLang(saved); else if (/^(hi|es)/.test(navigator.language)) setLang(navigator.language.slice(0, 2)); } catch (e) {}
+
+/* ---------- it knows the way back: guess what the broken address meant ---------- */
+(function guessTheWayBack() {
+  if (window.self !== window.top || location.protocol === 'file:') return;
+  const raw = decodeURIComponent(location.pathname).toLowerCase();
+  if (raw === '/' || /\/(index|404)(\.html)?$/.test(raw)) return;
+  const words = raw.split(/[^a-z0-9]+/).filter(Boolean);
+  const places = [
+    { href: '/', label: 'the home page', keys: ['home', 'index', 'main', 'start', 'welcome'] },
+    { href: '/#case', label: 'the brief (the three rules)', keys: ['rules', 'rule', 'case', 'brief', 'hackathon', 'judge', 'judges'] },
+    { href: '/#how', label: 'how the 404 works', keys: ['how', 'play', 'game', 'match', 'tape', 'demon', 'demons', 'football', 'soccer'] },
+    { href: '/#made', label: 'how it was made', keys: ['about', 'team', 'credits', 'credit', 'made', 'ai', 'contact'] }
+  ];
+  const dist = (a, b) => { const m = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let prev = m[0]; m[0] = i; for (let j = 1; j <= b.length; j++) { const t = m[j]; m[j] = Math.min(m[j] + 1, m[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = t; } } return m[b.length]; };
+  let best = null, bestD = 99;
+  places.forEach(pl => pl.keys.forEach(k => words.forEach(w => { const d = dist(w, k); const ok = d <= (k.length > 4 ? 2 : 1); if (ok && d < bestD) { best = pl; bestD = d; } })));
+  if (!best) best = places[0];
+  const dym = $('.dym'), a = dym.querySelector('a');
+  a.href = best.href; a.textContent = best.label; dym.hidden = false;
+})();
+
+/* ---------- a secret for the curious: an old remote's code ---------- */
+let bloodMoon = false;
+const SECRET = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
+let secretAt = 0, typed = '';
+addEventListener('keydown', e => {
+  if (bloodMoon || gState !== 'off' || (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName))) return;
+  secretAt = e.code === SECRET[secretAt] ? secretAt + 1 : (e.code === SECRET[0] ? 1 : 0);
+  typed = (typed + (e.key || '')).slice(-6).toLowerCase();
+  if (secretAt === SECRET.length || typed.endsWith('666')) unlockBloodMoon();
+});
+function unlockBloodMoon() {
+  bloodMoon = true; main.classList.add('blood');
+  showCaption('You found channel 666. Tonight the moon bleeds, and everyone has already turned.', 3600, 'Hidden channel · CH 666');
+  try { growl(1.6, 1.4); thump(); } catch (e) {}
+  flash.style.background = '#ff2a14';
+  flash.animate([{ opacity: 0 }, { opacity: .5, offset: .15 }, { opacity: 0 }], { duration: 900 }).finished.then(() => { flash.style.background = ''; });
+  setTicker('CH 666', ['Blood moon', 'Demon FC have already evolved', 'So have you', 'Press Space to play under the blood moon']);
+  $('.status-text').textContent = 'CH 666';
+}
+/* ways out: home, back, search */
+const framedPage = window.self !== window.top;
+function lostNote(msg) {
+  let n = document.querySelector('.ln-note');
+  if (!n) { n = document.createElement('p'); n.className = 'ln-note mono'; document.querySelector('.lostnav').append(n); }
+  n.textContent = msg; clearTimeout(n._t); n._t = setTimeout(() => n.remove(), 3200);
+}
+document.querySelectorAll('a[href="/"]').forEach(a => a.addEventListener('click', e => {
+  if (!framedPage) return;                              // on the real site these simply go home
+  e.preventDefault(); lostNote('Home is the team page on the live site');
+  if (gState !== 'off') exitGame(true);
+}));
+$('.ln-back').addEventListener('click', () => {
+  if (!framedPage && history.length > 1 && document.referrer && new URL(document.referrer).origin === location.origin) history.back();
+  else if (!framedPage) location.href = '/';
+  else lostNote('Going back works on the live site');
+});
+$('.ln-search').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = $('#siteSearch').value.trim().toLowerCase();
+  if (!q) { $('#siteSearch').focus(); return; }
+  if (framedPage) { lostNote('Search works on the live site'); return; }
+  const pages = [[/(home|team|about|who|made|credit|ai|disclos)/, '/#made'], [/(rule|case|brief|404|hackathon)/, '/#case'], [/(how|play|game|match|demon|tape)/, '/#how']];
+  const hit = pages.find(([re]) => re.test(q));
+  location.href = hit ? hit[1] : 'https://www.google.com/search?q=' + encodeURIComponent('site:' + location.hostname + ' ' + q);
+});
+const fullBtn = $('.gfull');
+if (coarse && document.documentElement.requestFullscreen && window.self === window.top) fullBtn.hidden = false;
+fullBtn.addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement) { await document.exitFullscreen(); return; }
+    await document.documentElement.requestFullscreen();
+    try { await screen.orientation.lock('landscape'); } catch (e) {}
+  } catch (e) {}
+});
+document.addEventListener('fullscreenchange', () => { fullBtn.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; setTimeout(() => { if (gState !== 'off') { sizeGame(); pitchC = null; } }, 250); });
+frame.addEventListener('click', () => { if (main.classList.contains('entered') && !busy && gState === 'off') enterGame(); });
+$('.kcue').addEventListener('click', () => { if (!busy && gState === 'off') enterGame(); });
+$('.gexit').addEventListener('click', () => exitGame(false));
+$('.again').addEventListener('click', restart);
+$('.leave').addEventListener('click', () => exitGame(true));
+$('.gw-keep').addEventListener('click', keepPlaying);
+$('.gw-home').addEventListener('click', e => {           // inside the artifact preview there is no home page to go to
+  if (window.self === window.top) return;
+  e.preventDefault(); exitGame(true);
+});
+$('.copy').addEventListener('click', () => {
+  const f = G && G.final; if (!f) return;
+  const framed = window.self !== window.top;
+  const text = (f.won
+    ? `I beat Demon FC ${f.mine}–4 in stoppage time and brought the signal back on the haunted 404 pitch.`
+    : `I scored ${f.goals} against Demon FC before 90+7 on the haunted 404 pitch. Three brings the signal back.`) + (framed ? '' : ' ' + location.origin + '/play-the-last-tape');
+  const btn = $('.copy'), done = msg => { btn.textContent = msg; setTimeout(() => { btn.textContent = 'Copy score'; }, 1800); };
+  try { navigator.clipboard.writeText(text).then(() => done('Copied'), () => done('Copy failed')); } catch (err) { done('Copy failed'); }
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && gState === 'run' && !G.paused) { G.paused = true; G.keys = { l: 0, r: 0, u: 0, d: 0 }; G.p.charging = false; showReady(true); }
+});
+addEventListener('offline', () => {
+  if (gState !== 'off') return;
+  setTicker('Offline', ['You are offline', 'The pitch still works without a connection', 'Press Space to play', 'Demon FC never lose signal']);
+});
+addEventListener('online', () => { if (gState === 'off') setCopy(main.classList.contains('entered') ? scenes.match : scenes.intro, main.classList.contains('entered')); });
+
+/* ---------- match events ---------- */
+function banner(text) {
+  gGoal.textContent = text;
+  gGoal.getAnimations().forEach(a => a.cancel());
+  gGoal.animate([
+    { opacity: 0, transform: 'translate(-50%,-50%) scale(.6)' },
+    { opacity: 1, transform: 'translate(-50%,-50%) scale(1.06)', offset: .18 },
+    { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: .7 },
+    { opacity: 0, transform: 'translate(-50%,-50%) scale(1.15)' }
+  ], { duration: 1400, easing: 'ease-out' });
+}
+function beginReset(text, kind, hold = 1.5) { if (G.phase === 1 && kind !== 'goal') G.fails++; gState = 'reset'; G.kind = kind; G.resetT = hold; G.p.charging = false; banner(text); }
+
+function shoot() {
+  const P = G.p, B = G.ball, K = G.keeper;
+  const p = clamp(P.charge, .2, 1.15);
+  P.charging = false; P.charge = 0;
+  if (!P.hasBall) return;
+  const iv = inputVec(), aim = Math.abs(iv.y) > .3 ? Math.sign(iv.y) : 0;
+  const spread = p > 1 ? 50 : 10 + 26 * (1 - p);
+  const ty = PITCH.goalY + aim * 60 + rnd(-1, 1) * spread;
+  const dx = Math.max(40, PITCH.len - B.x), dy = ty - B.y, m = Math.hypot(dx, dy);
+  const speed = (380 + 520 * Math.min(1, p)) * D().pShot;
+  Object.assign(B, { free: true, vx: dx / m * speed, vy: dy / m * speed, vz: 70 + 170 * Math.min(1, p) + (p > 1 ? 230 : 0) });
+  P.hasBall = false; G.shotLock = .45; buzz(25);
+  kickSfx(); thump();
+  // the keeper reads it, a moment late
+  const tHit = Math.max(.01, (K.x - B.x) / B.vx);
+  K.state = 'react'; K.t = Math.max(.05, (.2 - .025 * G.goals) * D().kReact);
+  K.ty = clamp(B.y + B.vy * tHit + rnd(-14, 14), PITCH.goalY - PITCH.goalHalf - 8, PITCH.goalY + PITCH.goalHalf + 8);
+}
+function tackled(d) {
+  const P = G.p, B = G.ball;
+  P.dead = true; P.hasBall = false; G.shake = 1; buzz(140);
+  thump(); hiss(.35, .14);
+  Object.assign(B, { free: true, vx: d.vx * .5 + rnd(-40, 40), vy: d.vy * .5 + rnd(-40, 40), vz: 90 });
+  for (let i = 0; i < 10; i++) G.parts.push({ k: 'dust', x: P.x + rnd(-10, 10), y: sy(P.y), vx: rnd(-60, 60), vy: rnd(-40, -5), life: 0, max: rnd(.3, .7), r: rnd(1.5, 3) });
+  beginReset('Tackled!', 'tackle', 1.6);
+  speak(pick(['Too slow. Just like the last one.', 'Your legs belong to us now.', "Don't look at the stands.", 'Your page is buried under this pitch.', 'Nobody leaves the Hollow Ground.']), { force: true, who: 'Demon FC · defender' });
+}
+function lostBall() { beginReset('Lost it!', 'lost', 1.3); }
+function scoreGoal() {
+  G.goals++; G.net = 1; G.slow = .75; buzz([60, 40, 140]);
+  const mine = 4 + G.goals;
+  gBoard.textContent = `My Team ${mine} – 4 Demon FC`;
+  gHi.textContent = G.goals >= 3 && G.won ? `Goals ${G.goals}` : `Goals ${Math.min(G.goals, 3)}/3`;
+  roar();
+  flash.animate([{ opacity: 0 }, { opacity: .25, offset: .2 }, { opacity: 0 }], { duration: 380 });
+  for (let i = 0; i < 46; i++) G.parts.push({ k: 'spark', x: PITCH.len + rnd(-30, 10), y: sy(PITCH.goalY) - rnd(10, 80), vx: rnd(-160, 60), vy: rnd(-180, 20), life: 0, max: rnd(.6, 1.3), r: rnd(1, 2.2) });
+  beginReset(`Goal! ${mine}–4`, 'goal', 1.9);
+  if (G.goals === 3 && !G.won) {                                          // the winning goal burns them
+    G.dying = .001; G.shake = 1.4;
+  }
+  if (G.goals < 3) setTimeout(() => speak(G.goals === 1 ? 'You will pay for that.' : 'Two. The crowd is getting hungry.', { force: true, who: 'Demon FC · keeper' }), 900);
+}
+function win() {
+  G.won = true; gState = 'won'; G.keys = { l: 0, r: 0, u: 0, d: 0 };
+  const left = Math.max(0, Math.round((CLOCK - G.t) * 2));
+  if (!bestWin || G.t < bestWin) { bestWin = G.t; try { localStorage.setItem('hkBestWin', String(bestWin)); } catch (e) {} }
+  bestGoals = Math.max(bestGoals, G.goals); try { localStorage.setItem('hkBestGoals', String(bestGoals)); } catch (e) {}
+  G.final = { won: true, mine: 4 + G.goals, goals: G.goals };
+  $('.gw-line').textContent = `Full time: My Team 7 – 4 Demon FC, with ${left} seconds of stoppage time to spare. You finished the match, the signal is back, and the page you wanted is on the other side.`;
+  gHi.textContent = `Goals ${G.goals}`;
+  gWin.hidden = false; $('.gw-home').focus({ preventScroll: true });
+  tone(.35);
+  setTimeout(() => say(['Fine. Take your page.', 'We will still be here when your screen goes dark.']), 600);
+}
+function timeUp() {
+  gState = 'over'; G.keys = { l: 0, r: 0, u: 0, d: 0 }; G.p.charging = false;
+  hiss(.5, .18); tone(.6);
+  speak(G.won ? 'Go, then. We will be waiting in the static.' : 'Time is up. Now you play for us. Forever.', { force: true });
+  const g = G.goals, isBest = g > bestGoals && !G.won;
+  if (g > bestGoals) { bestGoals = g; try { localStorage.setItem('hkBestGoals', String(bestGoals)); } catch (e) {} }
+  G.final = { won: G.won, mine: 4 + g, goals: g };
+  setTimeout(async () => {
+    if (gState !== 'over') return;
+    setStatic(true);
+    await anim(staticCv, [{ opacity: 0 }, { opacity: .7, offset: .3 }, { opacity: .14 }], { duration: 520 });
+    if (gState !== 'over') return;
+    $('.go-kick').textContent = G.won ? 'Full time · signal restored' : isBest ? 'New best · Signal lost' : 'Full time · Signal lost';
+    $('.go-title').textContent = `Full time: ${4 + g} – 4`;
+    $('.go-line').textContent = G.won
+      ? `You kept going after the signal came back and finished My Team ${4 + g} – 4 Demon FC.`
+      : g === 0 ? 'Stoppage time ran out at 4 – 4 and the signal stayed dead. Get close, pick a corner, and shoot.'
+      : `You scored ${g}, but the signal needs three. Best so far: ${bestGoals}.`;
+    gOver.hidden = false; G.canRestart = true;
+    $('.again').focus({ preventScroll: true });
+  }, 300);
+}
+
+/* ---------- evolution ---------- */
+function startEvolution(kind) {
+  gState = 'evolve'; G.evoKind = kind; G.evoT = 0; G.p.charging = false; buzz([200, 120, 260]);
+  Object.assign(G, { dark: 0, eyes: false, pillar: 0, cracks: 0, writhe: 0, bars: 0, zoom: 1, lord: 0, lordRise: 0, claw: 0, soul: -1, beam: 0, hollow: 0, lift: 0 });
+  G.p.dead = false; G.p.vx = G.p.vy = 0;
+  G.demons.forEach(d => { d.vx = d.vy = 0; d.state = 'hold'; });
+  hiss(.6, .1);
+  setTicker(kind === 'demons' ? 'Evolving' : 'Possessed', kind === 'demons'
+    ? ['Do not look away', 'Something is wrong with Demon FC', 'The floodlights are failing', 'They are changing']
+    : ['Something older than Demon FC is here', 'It wants your soul', 'Do not look into its eyes', 'It is giving you something back']);
+  $('.status-text').textContent = kind === 'demons' ? 'Signal fading' : 'Possessed';
+}
+function tintBanner(text, color, glow) {
+  banner(text); gGoal.style.color = color; gGoal.style.textShadow = glow;
+  setTimeout(() => { gGoal.style.color = ''; gGoal.style.textShadow = ''; }, 1600);
+}
+function redFlash(op, ms, color = '#ff2a14') {
+  flash.style.background = color;
+  flash.animate([{ opacity: 0 }, { opacity: op, offset: .12 }, { opacity: 0 }], { duration: ms }).finished.then(() => { flash.style.background = ''; });
+}
+function heartbeat() { thump(); setTimeout(thump, 180); }
+
+function updateEvolution(dt) {
+  const t0 = G.evoT; G.evoT += dt; const t = G.evoT;
+  const crossed = x => t0 < x && t >= x, ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+  if (G.evoKind === 'demons') {
+    G.bars = ease(t / .45) * (1 - ease((t - 4.2) / .4));
+    G.zoom = 1 + .1 * ease((t - .2) / 2.2) * (1 - ease((t - 3.6) / .5));
+    G.dark = .55 * ease(t / .8);
+    G.writhe = ease((t - .5) / .4) * (1 - ease((t - 3.5) / .3));
+    if (t < 3.6 && Math.floor(t / .8) !== Math.floor(t0 / .8)) heartbeat();
+    [.8, 1.35, 1.9].forEach((x, i) => {                                // three surges of growth, each eased over 0.4s
+      if (crossed(x)) {
+        G.pillar = 1; G.shake = 1; thump(); growl(.8, 1.2); redFlash(.3 + i * .1, 420);
+        G.demons.concat([G.keeper]).forEach(d => { for (let j = 0; j < 4; j++) G.parts.push({ k: 'ember', x: d.x + rnd(-10, 10), y: sy(d.y) - rnd(0, 20), vx: rnd(-50, 50), vy: -rnd(60, 160), life: 0, max: rnd(.5, 1.1), r: rnd(1, 2.6) }); });
+      }
+    });
+    G.demonEvo = Math.min(1, ease((t - .8) / .4) / 3 + ease((t - 1.35) / .4) / 3 + ease((t - 1.9) / .4) / 3);
+    G.cracks = ease((t - .8) / 1.4) * (1 - ease((t - 3.7) / .8));
+    if (t > 2.2 && t < 3.6) G.dark = .55 + .4 * ease((t - 2.2) / .3);
+    if (crossed(2.3)) { G.eyes = true; speak('Enough. Now see what we really are.', { force: true, who: 'Demon FC · all of them' }); growl(1.6, 1.3); }
+    if (crossed(3.6)) {
+      G.eyes = false; G.shake = 1.5; thump(); roar(); growl(1.2, 1.7); redFlash(.65, 800);
+      tintBanner('Demon FC evolved', '#ffb0a0', '0 0 34px #ff1a0a, 0 0 6px #ff6a4d');
+    }
+    if (t > 3.6) G.dark = .55 * (1 - ease((t - 3.6) / .3));
+    if (t >= 4.7) finishEvolution(1);
+  } else {
+    const P = G.p;
+    G.bars = ease(t / .45) * (1 - ease((t - 5.6) / .4));
+    G.zoom = 1 + .14 * ease((t - .2) / 1.6) * (1 - ease((t - 5.4) / .6));
+    G.dark = .62 * ease(t / .7) * (1 - ease((t - 5.4) / .5));
+    G.lordRise = ease((t - .5) / 1.4);                                   // the higher demon rises out of the dark
+    G.lord = ease((t - .5) / .8) * (1 - ease((t - 5.3) / .6));
+    if (t < 5.2 && Math.floor(t / .75) !== Math.floor(t0 / .75)) heartbeat();
+    if (crossed(.9)) { speak('Your soul. Give it to me.', { force: true, who: 'The one beneath the pitch' }); growl(2, 1.3); }
+    G.claw = ease((t - 1.9) / .7) * (1 - ease((t - 3.6) / .5));          // its hand reaches down to him
+    G.lift = ease((t - 2.3) / .6) * (1 - ease((t - 5) / .4));
+    if (t > 2.7 && t < 3.6) G.soul = ease((t - 2.7) / .9); else if (t >= 3.6) G.soul = -1;   // the soul is dragged out
+    G.hollow = ease((t - 2.8) / .6) * (1 - ease((t - 4.2) / .6));
+    if (crossed(3.6)) { G.shake = .8; thump(); }
+    if (crossed(3.9)) speak('Now. Take my power.', { force: true, who: 'The one beneath the pitch' });
+    G.beam = ease((t - 4) / .25) * (1 - ease((t - 5) / .3));            // hellfire poured back into him
+    if (t > 4 && t < 5) {
+      P.evo = Math.random() < ease((t - 4) / .9);
+      if (G.shake < .5) G.shake = .5;
+      for (let i = 0; i < 3; i++) G.parts.push({ k: 'aura', x: P.x + rnd(-10, 10), y: sy(P.y) - rnd(20, 70), vx: rnd(-30, 30), vy: rnd(10, 60), r: rnd(5, 10), grow: rnd(8, 16), life: 0, max: rnd(.4, .8), dark: Math.random() < .6 });
+    }
+    if (crossed(5)) { P.evo = true; G.heroEvo = 1; G.shake = 1.5; growl(1.2, 1.5); thump(); redFlash(.6, 800, '#8a3cff'); tintBanner('The aura takes you', '#e6c8ff', '0 0 34px #9a3cff, 0 0 6px #c27dff'); }
+    if (t < 5) G.heroEvo = Math.max(G.heroEvo, ease((t - 4) / 1) * .6);
+    if (t >= 6.1) finishEvolution(2);
+  }
+  if (G.pillar > 0) G.pillar = Math.max(0, G.pillar - dt * 1.6);
+}
+function finishEvolution(phase) {
+  Object.assign(G, { dark: 0, eyes: false, writhe: 0, bars: 0, zoom: 1, lord: 0, claw: 0, soul: -1, beam: 0, hollow: 0, lift: 0, cracks: 0 });
+  G.phase = phase;
+  if (phase === 1) { G.fails = 0; G.demonEvo = 1; setTicker('Evolved', ['Demon FC have evolved', 'They are faster now', 'The keeper sees everything', 'Something is moving inside you']); }
+  else { G.heroEvo = 1; G.p.evo = true; setTicker('Consumed', ['The aura has taken you', 'You are faster now', 'Your shots hit harder', 'Finish it']); }
+  kickoff(); gState = 'run'; $('.status-text').textContent = 'In play';
+}
+
+/* ---------- simulation ---------- */
+function update(dt) {
+  if (G.dying > 0 && G.dying < 1) {                                        // Demon FC burning away
+    G.dying = Math.min(1, G.dying + dt / 1.8);
+    if (Math.random() < .8) { const d = G.demons[Math.random() * G.demons.length | 0];
+      G.parts.push({ k: 'ember', x: d.x + rnd(-10, 10), y: sy(d.y) - rnd(0, 50), vx: rnd(-25, 25), vy: -rnd(40, 120), life: 0, max: rnd(.6, 1.2), r: rnd(1, 2.6) }); }
+  }
+  if (G.slow > 0) { G.slow -= dt; dt *= .35; }                             // a breath of slow motion on a goal
+  const P = G.p, B = G.ball, K = G.keeper;
+  G.anim += dt;
+  if (G.shake > 0) G.shake = Math.max(0, G.shake - dt * 2.4);
+  if (G.net > 0) G.net = Math.max(0, G.net - dt * 1.2);
+  const running = gState === 'run';
+
+  if (running) {
+    G.t += dt;
+    gNow.textContent = clockText();
+    tc.textContent = `90+${4 + Math.floor(G.t * 2 / 60)}′`;
+    if (G.t >= CLOCK) { timeUp(); return; }
+  }
+  if (gState === 'ready' && G.countdown > 0) {
+    G.countdown -= dt;
+    const n = Math.ceil(G.countdown), el = $('.gm-title'), txt = n > 0 ? `Kick-off in ${n}` : 'Kick-off';
+    if (el.textContent !== txt) { el.textContent = txt; if (n > 0) kickSfx(); }
+    if (G.countdown <= 0) { start(); thump(); }
+  }
+  if (gState === 'evolve') updateEvolution(dt);
+  if (gState === 'reset') {
+    G.resetT -= dt;
+    if (G.resetT <= 0) {
+      if (G.kind === 'goal' && G.goals >= 3 && !G.won) { win(); return; }
+      if (G.kind === 'goal' && G.goals === 2 && G.phase === 0) { startEvolution('demons'); return; }
+      if (G.phase === 1 && G.kind !== 'goal' && G.fails >= 2) { startEvolution('hero'); return; }
+      kickoff(); gState = 'run';
+    }
+  }
+
+  // the player
+  const canMove = running && !P.dead;
+  const iv = canMove ? inputVec() : { x: 0, y: 0 };
+  const top = (P.charging ? 150 : 232) * D().pSpeed;
+  P.vx += (iv.x * top - P.vx) * Math.min(1, dt * 12);
+  P.vy += (iv.y * top - P.vy) * Math.min(1, dt * 12);
+  if (!P.dead) { P.x = clamp(P.x + P.vx * dt, 12, PITCH.len - 16); P.y = clamp(P.y + P.vy * dt, 16, PITCH.wid - 12); }
+  const spd = Math.hypot(P.vx, P.vy);
+  if (Math.abs(P.vx) > 15) P.face = Math.sign(P.vx);
+  P.phase += dt * (spd / 232) * 12;
+  if (P.charging) P.charge = Math.min(1.15, P.charge + dt / .75);
+  if (canMove && spd > 150 && Math.random() < .3) G.parts.push({ k: 'dust', x: P.x - P.face * 6 + rnd(-3, 3), y: sy(P.y) + rnd(-1, 1), vx: -P.vx * .15 + rnd(-10, 10), vy: -rnd(4, 14), life: 0, max: rnd(.25, .45), r: rnd(.8, 1.8) });
+  if (!G.trail) G.trail = [];
+  if (B.free && Math.hypot(B.vx, B.vy) > 160) { G.trail.push({ x: B.x, y: B.y, z: B.z }); if (G.trail.length > 10) G.trail.shift(); } else if (G.trail.length) G.trail.shift();
+  if (G.shotLock > 0) G.shotLock -= dt;
+
+  if (P.hasBall) {                                            // close control: the ball rolls a touch ahead
+    const moving = spd > 20, dx = moving ? P.vx / spd : P.face, dy = moving ? P.vy / spd : 0;
+    const touch = moving ? 12 + Math.abs(Math.sin(P.phase * .5)) * 9 * (spd / 232) : 8;
+    B.x = P.x + dx * touch; B.y = P.y + dy * touch * .9 + 1; B.z = 0;
+    B.rot += (spd * dt / 5) * P.face;
+  }
+
+  // the ball in flight
+  if (B.free) {
+    const px = B.x;
+    B.x += B.vx * dt; B.y += B.vy * dt; B.vz -= 620 * dt; B.z += B.vz * dt;
+    if (B.z < 0) { B.z = 0; B.vz = Math.abs(B.vz) > 60 ? -B.vz * .35 : 0; B.vx *= .82; B.vy *= .82; }
+    const fr = Math.exp(-dt * (B.z > 0 ? .15 : 1.5)); B.vx *= fr; B.vy *= fr;
+    B.rot += Math.hypot(B.vx, B.vy) * dt / 5;
+    if (B.inNet) { B.x = Math.min(B.x, PITCH.len + 18); B.y = clamp(B.y, PITCH.goalY - PITCH.goalHalf + 4, PITCH.goalY + PITCH.goalHalf - 4); }
+    if (running) {
+      const reach = D().kReach + K.dive * 18;
+      if (px < K.x - 6 && B.x >= K.x - 6 && Math.abs(B.y - K.y) < reach && B.z < 72) {      // saved
+        B.vx = -Math.abs(B.vx) * .35; B.vy += rnd(-140, 140); B.vz = 140; G.shake = .4;
+        beginReset('Saved!', 'save', 1.4);
+        speak(pick(['I have kept this goal for a hundred years.', 'I can hear your heart beating.', 'They all tried that. They all stayed.']), { force: true, who: 'Demon FC · keeper' });
+      } else if (px < PITCH.len && B.x >= PITCH.len) {
+        if (Math.abs(B.y - PITCH.goalY) < PITCH.goalHalf && B.z < BAR_Z) { B.vx *= .15; B.vy *= .15; B.inNet = true; scoreGoal(); }
+        else beginReset(B.z >= BAR_Z ? 'Over the bar!' : 'Wide!', 'miss', 1.3);
+      } else if (Math.hypot(B.vx, B.vy) < 30 && B.z === 0) {
+        if (G.shotLock <= 0 && dist(P, B) < 18) { B.free = false; P.hasBall = true; }   // pick up the loose ball
+      }
+      if (B.x < -60 || B.y < -20 || B.y > PITCH.wid + 20) beginReset('Out of play', 'miss', 1.2);
+    }
+  }
+
+  // the keeper
+  if (K.state === 'set') {
+    const target = clamp(B.y, PITCH.goalY - 56, PITCH.goalY + 56), step = (150 + 20 * G.goals) * dt;
+    K.y += clamp(target - K.y, -step, step); K.dive = Math.max(0, K.dive - dt * 3);
+  } else if (K.state === 'react') { K.t -= dt; if (K.t <= 0) K.state = 'dive'; }
+  else if (K.state === 'dive') {
+    const step = (330 + 30 * G.goals) * D().kDive * dt, d = K.ty - K.y;
+    if (Math.abs(d) <= step) K.y = K.ty; else K.y += Math.sign(d) * step;
+    if (d) K.dir = Math.sign(d);
+    K.dive = Math.min(1, K.dive + dt * 5);
+  }
+  if (gState === 'run' && !B.free && K.state !== 'set') K.state = 'set';
+
+  // Demon FC
+  const loose = B.free && Math.hypot(B.vx, B.vy) < 60 && B.z < 4;
+  const target = running && (P.hasBall || loose) ? B : null;
+  const order = G.demons.map(d => [d, target ? dist(d, target) : 0]).sort((a, b) => a[1] - b[1]);
+  const nChase = D().nChase || (G.goals >= 2 ? 4 : 3);
+  order.forEach(([d], rank) => {
+    d.t += dt; d.cool -= dt;
+    if (d.state === 'windup') {
+      d.wt -= dt; d.vx *= .85; d.vy *= .85;
+      if (d.wt <= 0) { const dx = d.lx - d.x, dy = d.ly - d.y, m = Math.hypot(dx, dy) || 1; d.vx = dx / m * 400 * D().lunge; d.vy = dy / m * 400 * D().lunge; d.state = 'lunge'; d.lt = .3; }
+    } else if (d.state === 'lunge') {
+      d.x += d.vx * dt; d.y += d.vy * dt; d.lt -= dt;
+      if (running && P.hasBall && dist(d, B) < D().tackleR) tackled(d);
+      if (d.lt <= 0) { d.state = 'recover'; d.rt = .85; d.vx = d.vy = 0; }
+      if (Math.random() < .6) G.parts.push({ k: 'dust', x: d.x + rnd(-6, 6), y: sy(d.y), vx: rnd(-30, 30), vy: rnd(-30, -5), life: 0, max: rnd(.3, .6), r: rnd(1.2, 2.6) });
+    } else if (d.state === 'recover') {
+      d.rt -= dt; if (d.rt <= 0) d.state = 'hold';
+    } else {
+      let gx2, gy2, sp;
+      if (target && rank < nChase) {
+        gx2 = target.x; gy2 = target.y; sp = (140 + 16 * G.goals) * D().chase; d.state = 'chase';
+        if (P.hasBall && d.cool <= 0 && dist(d, B) < 42) { d.state = 'windup'; d.wt = Math.max(.24, .32 - .03 * G.goals) * D().windup; d.lx = B.x + P.vx * .22; d.ly = B.y + P.vy * .22; d.cool = 1.7; if (Math.random() < .3) speak('Behind you...', { gap: 7000, whisper: true, who: 'Demon FC · defender' }); }
+        if (loose && dist(d, B) < 14) { lostBall(); }
+      } else {
+        gx2 = d.hx + (B.x - 500) * .12; gy2 = d.hy + (B.y - 280) * .25; sp = 95; d.state = 'hold';
+      }
+      const dx = gx2 - d.x, dy = gy2 - d.y, m = Math.hypot(dx, dy);
+      const tx = m > 3 ? dx / m * sp : 0, ty = m > 3 ? dy / m * sp : 0;
+      d.vx += (tx - d.vx) * Math.min(1, dt * 4); d.vy += (ty - d.vy) * Math.min(1, dt * 4);
+      d.x += d.vx * dt; d.y += d.vy * dt;
+    }
+    d.x = clamp(d.x, -40, PITCH.len - 30); d.y = clamp(d.y, 10, PITCH.wid - 10);
+    const fx = d.state === 'lunge' ? -d.vx : P.x - d.x;
+    if (Math.abs(fx) > 2) d.face = fx < 0 ? 1 : -1;            // 1 = facing left, the way the drawing faces
+    const pd = dist(d, P);                                      // bodies don't overlap
+    if (pd < 20 && pd > 0 && !P.dead) { const push = (20 - pd) / pd * .5; P.x -= (d.x - P.x) * push; P.y -= (d.y - P.y) * push; }
+  });
+  for (let i = 0; i < G.demons.length; i++) for (let j = i + 1; j < G.demons.length; j++) {
+    const a = G.demons[i], b = G.demons[j], dd = dist(a, b);
+    if (dd < 22 && dd > 0) { const push = (22 - dd) / dd * .5; a.x -= (b.x - a.x) * push; a.y -= (b.y - a.y) * push; b.x += (b.x - a.x) * push; b.y += (b.y - a.y) * push; }
+  }
+
+  // camera
+  G.cam += (camTarget() - G.cam) * Math.min(1, dt * 5);
+
+  // the aura keeps pouring off him
+  const k = kz(P.y);
+  const owned = G.heroEvo, n = (lowFx ? 1 : 2) + Math.round(owned * (lowFx ? 1 : 3));
+  for (let i = 0; i < n; i++) G.parts.push({
+    k: 'aura', x: P.x + rnd(-8, 4) * k, y: sy(P.y) - rnd(2, 36 + owned * 14) * k, vx: -P.vx * .35 + rnd(-14, 14), vy: -rnd(6, 22),
+    r: rnd(3, 6) * k * (1 + owned * .6), grow: rnd(9, 15) * (1 + owned * .5), life: 0, max: rnd(.5, 1.1), dark: Math.random() < .55 + owned * .25
+  });
+  if (G.demonEvo > 0) {
+    const rate = (lowFx ? .15 : .42) * G.demonEvo;
+    G.demons.concat([G.keeper]).forEach(d => {
+      if (Math.random() > rate) return;
+      const s2 = kz(d.y) * (1 + .3 * G.demonEvo);
+      G.parts.push({ k: 'raura', x: d.x + rnd(-10, 10) * s2, y: sy(d.y) - rnd(4, 50) * s2, vx: -(d.vx || 0) * .3 + rnd(-12, 12), vy: -rnd(10, 30), r: rnd(8, 13) * s2, grow: rnd(14, 24), life: 0, max: rnd(.8, 1.4), dark: Math.random() < .35 });
+    });
+  }
+  if (G.demonEvo > .5 && !lowFx && Math.random() < .35) { const d = G.demons[Math.random() * G.demons.length | 0];
+    G.parts.push({ k: 'ember', x: d.x + rnd(-8, 8), y: sy(d.y) - rnd(0, 30), vx: rnd(-15, 15), vy: -rnd(20, 60), life: 0, max: rnd(.4, .9), r: rnd(.8, 2) }); }
+  for (let i = G.parts.length - 1; i >= 0; i--) {
+    const p = G.parts[i];
+    p.life += dt;
+    if (p.life > p.max) { G.parts.splice(i, 1); continue; }
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    if (p.k === 'aura' || p.k === 'raura') p.r += p.grow * dt;
+    if (p.k === 'spark') p.vy += 220 * dt;
+  }
+  const cap = lowFx ? 220 : coarse ? 320 : 480;
+  if (G.parts.length > cap) G.parts.splice(0, G.parts.length - cap);
+}
+
+/* ---------- drawing ---------- */
+function atWorld(x, y, sc, flip, fn) {
+  const k = kz(y) * sc;
+  gx.save(); gx.translate(x - G.cam, sy(y)); gx.scale(k * flip, k); fn(); gx.restore();
+}
+function drawGoal(cam) {
+  const x = PITCH.len - cam, depth = 24, y1 = sy(PITCH.goalY - PITCH.goalHalf), y2 = sy(PITCH.goalY + PITCH.goalHalf);
+  const h1 = BAR_Z * .9 * kz(PITCH.goalY - PITCH.goalHalf), h2 = BAR_Z * .9 * kz(PITCH.goalY + PITCH.goalHalf);
+  const ripple = Math.sin(G.anim * 30) * G.net * 4;
+  // net: back frame and mesh
+  gx.fillStyle = 'rgba(10,10,14,.55)';
+  gx.beginPath(); gx.moveTo(x, y1 - h1); gx.lineTo(x + depth + ripple, y1 - h1 * .8); gx.lineTo(x + depth + ripple, y2); gx.lineTo(x, y2); gx.closePath(); gx.fill();
+  gx.strokeStyle = 'rgba(225,215,195,.22)'; gx.lineWidth = .6;
+  for (let i = 0; i <= 10; i++) {
+    const t = i / 10, yy = y1 + (y2 - y1) * t, hh = h1 + (h2 - h1) * t;
+    gx.beginPath(); gx.moveTo(x, yy - hh); gx.lineTo(x + depth + ripple, yy - hh * .8); gx.lineTo(x + depth + ripple, yy); gx.stroke();
+  }
+  for (let j = 1; j < 5; j++) {
+    const f = j / 5;
+    gx.beginPath(); gx.moveTo(x + (depth + ripple) * 0, y1 - h1 * (1 - f)); gx.lineTo(x, y2 - h2 * (1 - f)); gx.stroke();
+    gx.beginPath(); gx.moveTo(x + depth * f + ripple * f, y1 - h1 * (1 - .2 * f)); gx.lineTo(x + depth * f + ripple * f, y2); gx.stroke();
+  }
+  // frame
+  gx.save(); gx.lineCap = 'round'; gx.shadowColor = 'rgba(255,170,90,.5)'; gx.shadowBlur = 6 * V.dpr;
+  gx.strokeStyle = '#ece3d2'; gx.lineWidth = 2.4;
+  gx.beginPath(); gx.moveTo(x, y1); gx.lineTo(x, y1 - h1); gx.lineTo(x, y2 - h2); gx.lineTo(x, y2); gx.stroke();
+  gx.restore();
+}
+function drawPitch(cam, yBot, baking) {
+  const L = PITCH.len, Wd = PITCH.wid, x0 = -260 - cam, x1 = L + 160 - cam;
+  let gr = gx.createLinearGradient(0, TOP - 6, 0, yBot);
+  gr.addColorStop(0, '#1a2116'); gr.addColorStop(.5, '#141b11'); gr.addColorStop(1, '#090b08');
+  gx.fillStyle = gr; gx.fillRect(x0, TOP - 6, x1 - x0, yBot - TOP + 6);
+  for (let x = -260; x < L + 160; x += 70) if (((x + 260) / 70) % 2 === 0) { gx.fillStyle = 'rgba(255,255,240,.025)'; gx.fillRect(x - cam, sy(0), 70, sy(Wd) - sy(0)); }
+  if (baking) turfDetail();
+  // markings
+  gx.strokeStyle = 'rgba(232,222,202,.4)'; gx.lineWidth = 1.2;
+  const line = (ax, ay, bx, by) => { gx.beginPath(); gx.moveTo(ax - cam, sy(ay)); gx.lineTo(bx - cam, sy(by)); gx.stroke(); };
+  line(-260, 0, L, 0); line(-260, Wd, L, Wd); line(L, 0, L, Wd); line(0, 0, 0, Wd);
+  gx.beginPath(); gx.ellipse(-cam, sy(280), 92, 92 * DEPTH, 0, 0, 6.283); gx.stroke();
+  line(835, 110, L, 110); line(835, 450, L, 450); line(835, 110, 835, 450);
+  line(945, 200, L, 200); line(945, 360, L, 360); line(945, 200, 945, 360);
+  gx.save(); gx.beginPath(); gx.rect(-1000, -1000, 835 - cam + 1000, 3000); gx.clip();
+  gx.beginPath(); gx.ellipse(890 - cam, sy(280), 92, 92 * DEPTH, 0, 0, 6.283); gx.stroke(); gx.restore();
+  gx.fillStyle = 'rgba(232,222,202,.5)'; gx.beginPath(); gx.ellipse(890 - cam, sy(280), 2, 1, 0, 0, 6.283); gx.fill();
+  gx.beginPath(); gx.ellipse(-cam, sy(280), 2, 1, 0, 0, 6.283); gx.fill();
+  // grass tufts
+  gx.strokeStyle = '#2b3921'; gx.lineWidth = .9;
+  gx.shadowBlur = 0; gx.beginPath();
+  tufts2.forEach(t => { const tx = t.x - cam; if (tx < -10 || tx > V.vw + 10) return; const ty = sy(t.y); gx.moveTo(tx, ty); gx.lineTo(tx + t.l, ty - t.h); });
+  gx.stroke();
+}
+const cracks2 = Array.from({ length: 9 }, () => ({ x: rnd(-200, 1080), y: rnd(20, 540), w: rnd(30, 70) }));
+const tufts2 = Array.from({ length: 900 }, () => ({ x: rnd(-260, 1150), y: rnd(0, 600), h: rnd(2, 4.5), l: rnd(-1.5, 1.5) }));
+
+function drawWorld() {
+  const { s, dpr, offY, vw } = V, cam = G.cam, T = G.anim;
+  const yTop = -offY / s - 2, yBot = (V.h - offY) / s + 2;
+  gx.setTransform(1, 0, 0, 1, 0, 0); gx.clearRect(0, 0, gcv.width, gcv.height);
+  const shx = G.shake ? (Math.random() - .5) * G.shake * 8 : 0, shy = G.shake ? (Math.random() - .5) * G.shake * 6 : 0;
+  gx.setTransform(dpr * s, 0, 0, dpr * s, shx * dpr, (offY + shy) * dpr);
+  if (G.zoom > 1.001) {                                                     // the camera leans in during a cutscene
+    const fx = G.evoKind === 'hero' ? clamp(G.p.x - cam, vw * .2, vw * .8) : vw * .55, fy = G.evoKind === 'hero' ? sy(G.p.y) - 40 : 170;
+    gx.translate(fx, fy); gx.scale(G.zoom, G.zoom); gx.translate(-fx, -fy);
+  }
+
+  let gr = gx.createLinearGradient(0, yTop, 0, TOP);
+  gr.addColorStop(0, '#04060b'); gr.addColorStop(1, '#141822');
+  gx.fillStyle = gr; gx.fillRect(-10, yTop, vw + 20, TOP - yTop);
+  const mx = vw * .82, my = Math.max(yTop + 22, TOP - 120);
+  gr = gx.createRadialGradient(mx, my, 0, mx, my, 60);
+  gr.addColorStop(0, bloodMoon ? 'rgba(255,60,40,.45)' : 'rgba(190,210,255,.3)'); gr.addColorStop(1, 'rgba(190,210,255,0)');
+  gx.fillStyle = gr; gx.fillRect(mx - 60, my - 60, 120, 120);
+  gx.fillStyle = bloodMoon ? '#ff5544' : '#dde4f0'; gx.beginPath(); gx.arc(mx, my, 12, 0, 6.283); gx.fill();
+  if (standTile) {
+    const bh = 140, bw = bh * standTile.width / standTile.height, by = TOP - 14 - bh;
+    repeat(bw, cam * .35, -1, vw + 1, x => gx.drawImage(standTile, x, by, bw + .6, bh));
+  }
+  gx.save(); gx.globalCompositeOperation = 'lighter';
+  repeat(900, cam * .6, -40, vw + 40, x => flames.forEach(f => { const h = f.h * .85 + Math.sin(T * 6 + f.p) * 3, w = 9 + Math.sin(T * 9 + f.p) * 1.2; gx.drawImage(FLAME, x + f.x - w / 2, TOP - 15 - h, w, h); }));
+  gx.restore();
+  if (!pitchC) bakePitch();
+  gx.drawImage(pitchC, -260 - cam, pitchMeta.y0, pitchMeta.wU, pitchMeta.hU);
+  drawCracks(cam);
+  drawBeams(cam, yTop);
+  drawGoal(cam);
+
+  const P = G.p, B = G.ball, K = G.keeper;
+  // shadows
+  gx.fillStyle = 'rgba(0,0,0,.38)';
+  const shadow = (x, y, r) => { const k = kz(y); gx.beginPath(); gx.ellipse(x - cam, sy(y) + .5, r * k, r * k * .3, 0, 0, 6.283); gx.fill(); };
+  G.demons.forEach(d => shadow(d.x, d.y, 12)); shadow(K.x, K.y, 13); shadow(P.x, P.y, 11);
+  { const k = kz(B.y), r = 4 * k * Math.max(.4, 1 - B.z / 120); gx.beginPath(); gx.ellipse(B.x - cam, sy(B.y) + .5, r, r * .35, 0, 0, 6.283); gx.fill(); }
+
+  // the aura, behind everyone
+  for (let pass = 0; pass < 2; pass++) {                                  // dark smoke first, then the glow, in two batches
+    gx.globalCompositeOperation = pass ? 'screen' : 'source-over';
+    for (const p of G.parts) {
+      if ((p.k !== 'aura' && p.k !== 'raura') || !!p.dark === !!pass) continue;
+      const dd = p.r * 2;
+      gx.globalAlpha = Math.sin(Math.PI * p.life / p.max);
+      gx.drawImage(p.dark ? darkPuff : p.k === 'raura' ? redPuff : glowPuff, p.x - cam - p.r, p.y - p.r, dd, dd);
+    }
+  }
+  gx.globalAlpha = 1; gx.globalCompositeOperation = 'source-over';
+
+  // everyone, back to front
+  const list = G.demons.map(d => ({ y: d.y, draw: () => drawDemon(d) }));
+  list.push({ y: K.y, draw: drawKeeper }, { y: P.y + .1, draw: drawHero }, { y: B.y + .2, draw: drawTheBall });
+  list.sort((a, b) => a.y - b.y).forEach(e => e.draw());
+
+  for (const p of G.parts) {
+    if (p.k === 'dust') { gx.fillStyle = `rgba(92,74,55,${.6 * (1 - p.life / p.max)})`; gx.beginPath(); gx.arc(p.x - cam, p.y, p.r, 0, 6.283); gx.fill(); }
+    else if (p.k === 'spark') { gx.fillStyle = `rgba(255,190,110,${1 - p.life / p.max})`; gx.beginPath(); gx.arc(p.x - cam, p.y, p.r, 0, 6.283); gx.fill(); }
+    else if (p.k === 'ember') { gx.fillStyle = `rgba(255,70,30,${1 - p.life / p.max})`; gx.beginPath(); gx.arc(p.x - cam, p.y, p.r, 0, 6.283); gx.fill(); }
+  }
+  if (!lowFx) {                                                           // low purple mist
+    gx.globalCompositeOperation = 'screen'; gx.globalAlpha = .35;
+    mist.forEach((m, i) => { const x = ((m.x * 1.6 - cam * 1.1 + T * 14) % (vw + 260) + vw + 260) % (vw + 260) - 130; gx.drawImage(glowPuff, x - m.r, sy(PITCH.wid) - 10 + m.y * .4 - m.r * .3, m.r * 2, m.r * .7); });
+    gx.globalAlpha = 1; gx.globalCompositeOperation = 'source-over';
+  }
+
+  // the evolution: red cracks in the turf, fire pillars, the blackout and the eyes
+  if (G.cracks > 0) {
+    gx.save(); gx.globalCompositeOperation = 'lighter'; gx.lineCap = 'round';
+    G.demons.concat([G.keeper]).forEach((d, i) => {
+      const x0 = d.x - cam, y0 = sy(d.y), k = kz(d.y);
+      for (let j = 0; j < 5; j++) {
+        let x = x0, y = y0, a = j * 1.256 + i;
+        gx.strokeStyle = `rgba(255,${60 + j * 12},20,${.75 * G.cracks})`; gx.lineWidth = 1.4 * k;
+        gx.beginPath(); gx.moveTo(x, y);
+        for (let q = 0; q < 5; q++) { a += Math.sin(i * 7 + j * 3 + q) * .6; x += Math.cos(a) * 9 * k * G.cracks; y += Math.sin(a) * 3.6 * k * G.cracks; gx.lineTo(x, y); }
+        gx.stroke();
+      }
+    });
+    gx.restore();
+  }
+  if (G.pillar > 0) {
+    gx.save(); gx.globalCompositeOperation = 'lighter';
+    G.demons.concat([G.keeper]).forEach(d => {
+      const x = d.x - cam, y = sy(d.y), k = kz(d.y), w = 16 * k, h = 150 * k * G.pillar;
+      const g = gx.createLinearGradient(0, y, 0, y - h); g.addColorStop(0, `rgba(255,90,40,${.75 * G.pillar})`); g.addColorStop(.5, `rgba(220,20,10,${.4 * G.pillar})`); g.addColorStop(1, 'rgba(120,0,0,0)');
+      gx.fillStyle = g; gx.fillRect(x - w / 2, y - h, w, h);
+    });
+    gx.restore();
+  }
+  if (G.dark > 0) {
+    gx.fillStyle = G.evoKind === 'hero' && gState === 'evolve' ? `rgba(18,4,30,${G.dark})` : `rgba(0,0,0,${G.dark})`;
+    gx.fillRect(-10, yTop, vw + 20, yBot - yTop);
+    if (G.evoKind === 'hero' && gState === 'evolve') { drawLord(); drawHero(); drawSoulAndFire(); }
+  }
+  if (G.eyes) {                                                         // nothing in the dark but their eyes
+    gx.save(); gx.globalCompositeOperation = 'lighter';
+    G.demons.concat([G.keeper]).forEach(d => {
+      const isK = d === G.keeper, S = kz(d.y) * (isK ? .86 * 1.35 : .66 * 1.3), face = isK ? 1 : d.face;
+      const ex = d.x - cam - 12 * S * face, ey = sy(d.y) - 55 * S + Math.sin(G.anim * 2 + d.x) * 1.2;
+      const flick = .65 + .35 * Math.sin(G.anim * 4 + d.y);
+      const g = gx.createRadialGradient(ex, ey, 0, ex, ey, 9 * S); g.addColorStop(0, `rgba(255,60,30,${.9 * flick})`); g.addColorStop(1, 'rgba(255,0,0,0)');
+      gx.fillStyle = g; gx.fillRect(ex - 9 * S, ey - 9 * S, 18 * S, 18 * S);
+      gx.fillStyle = `rgba(255,220,200,${flick})`; gx.beginPath(); gx.arc(ex - 1.4 * S * face, ey, .9 * S, 0, 6.283); gx.arc(ex + 1.4 * S * face, ey, .9 * S, 0, 6.283); gx.fill();
+    });
+    gx.restore();
+  }
+
+  // shot power, over his head
+  if (P.charging) {
+    const k = kz(P.y), x = P.x - cam - 14, y = sy(P.y) - 64 * k, w = 28, c = Math.min(1, P.charge);
+    gx.fillStyle = 'rgba(8,9,11,.8)'; gx.fillRect(x - 1, y - 1, w + 2, 5);
+    gx.fillStyle = P.charge > 1 ? '#ff4630' : c > .7 ? '#ffb35a' : '#f0dcc0'; gx.fillRect(x, y, w * c, 3);
+  }
+
+  if (G.bars > 0) {                                                        // cinema bars: this is a cutscene, not a freeze
+    gx.setTransform(V.dpr, 0, 0, V.dpr, 0, 0);
+    const h = V.h * .12 * G.bars; gx.fillStyle = '#000';
+    gx.fillRect(0, 0, V.w, h); gx.fillRect(0, V.h - h, V.w, h);
+  }
+  if (coarse && gState !== 'off' && !G.bars) drawThumbs();
+}
+
+function lordAnchor() {
+  const P = G.p, x = clamp(P.x - G.cam, 120, V.vw - 120), base = sy(P.y);
+  const L = LORD_SCALE, headY = Math.max(-offYUnits() + 100 * L + 8, base - 128) + (1 - G.lordRise) * 90;
+  return { x: x + 26, headY, base, L, mouthY: headY + 34 * L };
+}
+const offYUnits = () => V.offY / V.s;
+const LORD_SCALE = .62;
+function drawLord() {
+  if (G.lord <= 0) return;
+  const A = lordAnchor(), T = G.anim, br = Math.sin(T * 1.6) * 3, L = A.L;
+  gx.save(); gx.globalAlpha = G.lord;
+  gx.translate(A.x, A.headY); gx.scale(L, L);                                // drawn around its head, then scaled to fit the screen
+  const x = 0, headY = 0;
+  // smoke body: a mountain of shadow with shoulders
+  const body = gx.createRadialGradient(x, headY + 120, 10, x, headY + 120, 210);
+  body.addColorStop(0, 'rgba(14,4,22,.95)'); body.addColorStop(.6, 'rgba(8,2,14,.8)'); body.addColorStop(1, 'rgba(8,2,14,0)');
+  gx.fillStyle = body; gx.beginPath(); gx.ellipse(x, headY + 130, 210, 150, 0, 0, 6.283); gx.fill();
+  for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283 + T * .3, r = 150 + Math.sin(T + i) * 12; gx.globalAlpha = G.lord * .7; gx.drawImage(darkPuff, x + Math.cos(a) * r - 70, headY + 110 + Math.sin(a) * r * .55 - 70, 140, 140); }
+  gx.globalAlpha = G.lord;
+  // horns, sweeping out and up
+  gx.lineCap = 'round';
+  for (const sgn of [-1, 1]) {
+    for (let w = 14; w > 1; w -= 3) {
+      gx.strokeStyle = w > 8 ? '#120a10' : '#3a2a26'; gx.lineWidth = w;
+      gx.beginPath(); gx.moveTo(x + sgn * 22, headY - 22);
+      gx.bezierCurveTo(x + sgn * 70, headY - 50, x + sgn * 95, headY - 120, x + sgn * (60 + (14 - w) * 1.5), headY - 150 - (14 - w) * 2);
+      gx.stroke();
+    }
+  }
+  // the skull
+  const sk = gx.createLinearGradient(0, headY - 40, 0, headY + 50);
+  sk.addColorStop(0, '#2a1e24'); sk.addColorStop(1, '#0a0508');
+  gx.fillStyle = sk; gx.beginPath();
+  gx.moveTo(x - 34, headY - 20); gx.quadraticCurveTo(x, headY - 52, x + 34, headY - 20);
+  gx.lineTo(x + 26, headY + 30); gx.quadraticCurveTo(x, headY + 62 + G.claw * 6 + (G.soul >= 0 ? 10 : 0), x - 26, headY + 30); gx.closePath(); gx.fill();
+  gx.strokeStyle = 'rgba(160,120,150,.25)'; gx.lineWidth = 1.2; gx.stroke();
+  // eyes
+  gx.globalCompositeOperation = 'lighter';
+  for (const sgn of [-1, 1]) {
+    const ex = x + sgn * 14, ey = headY - 6 + br * .2, g = gx.createRadialGradient(ex, ey, 0, ex, ey, 22);
+    g.addColorStop(0, 'rgba(210,140,255,.95)'); g.addColorStop(.3, 'rgba(150,60,255,.5)'); g.addColorStop(1, 'rgba(80,0,160,0)');
+    gx.fillStyle = g; gx.fillRect(ex - 22, ey - 22, 44, 44);
+    gx.fillStyle = '#fff2ff'; gx.beginPath(); gx.ellipse(ex, ey, 4, 2.2, sgn * .3, 0, 6.283); gx.fill();
+  }
+  // the maw glows while it feeds or breathes
+  const maw = Math.max(G.soul >= 0 ? .8 : 0, G.beam);
+  if (maw > 0) { const my = headY + 34, g = gx.createRadialGradient(x, my, 0, x, my, 30); g.addColorStop(0, `rgba(200,120,255,${.9 * maw})`); g.addColorStop(1, 'rgba(90,0,180,0)'); gx.fillStyle = g; gx.fillRect(x - 30, my - 30, 60, 60); }
+  gx.globalCompositeOperation = 'source-over';
+  // teeth
+  gx.strokeStyle = '#cdb9a5'; gx.lineWidth = 1.6;
+  for (let i = -3; i <= 3; i++) { gx.beginPath(); gx.moveTo(x + i * 5, headY + 26); gx.lineTo(x + i * 5 + 1, headY + 36 + Math.abs(i) * -1.2); gx.stroke(); }
+  // the arm and claw reaching down for him
+  if (G.claw > 0) {
+    const P = G.p, px = (P.x - G.cam - A.x) / L, py = (sy(P.y) - 40 - G.lift * 16 - A.headY) / L;
+    const sx2 = x + 80, sy2 = headY + 80, hx = sx2 + (px + 6 - sx2) * G.claw, hy = sy2 + (py - 26 - sy2) * G.claw;
+    gx.strokeStyle = '#0c0610'; gx.lineWidth = 22; gx.beginPath(); gx.moveTo(sx2, sy2); gx.quadraticCurveTo(sx2 + 40, (sy2 + hy) / 2, hx, hy); gx.stroke();
+    gx.strokeStyle = '#1a1018'; gx.lineWidth = 4;
+    for (let i = -2; i <= 2; i++) { gx.beginPath(); gx.moveTo(hx + i * 5, hy); gx.quadraticCurveTo(hx + i * 8, hy + 14, hx + i * 6 - 3, hy + 26); gx.stroke(); }
+    gx.strokeStyle = '#d8c7b4'; gx.lineWidth = 1.6;
+    for (let i = -2; i <= 2; i++) { gx.beginPath(); gx.moveTo(hx + i * 6 - 3, hy + 24); gx.lineTo(hx + i * 6 - 5, hy + 31); gx.stroke(); }
+  }
+  gx.restore();
+}
+function drawSoulAndFire() {
+  const P = G.p, A = lordAnchor(), x = A.x, headY = A.mouthY - 34, px = P.x - G.cam, py = sy(P.y) - 30 - G.lift * 16;
+  gx.save(); gx.globalCompositeOperation = 'lighter';
+  if (G.soul >= 0) {                                                        // the soul, torn out of his chest
+    const t = G.soul, cx = (px + x) / 2 + 60, cy = Math.min(py, headY) - 30;
+    const q = (a, b, c) => (1 - t) * (1 - t) * a + 2 * (1 - t) * t * b + t * t * c;
+    const sx2 = q(px, cx, x), sy3 = q(py, cy, headY + 34);
+    for (let i = 6; i >= 0; i--) {                                         // a fading trail behind it
+      const tt = Math.max(0, t - i * .04), tx = (1 - tt) * (1 - tt) * px + 2 * (1 - tt) * tt * cx + tt * tt * x, ty = (1 - tt) * (1 - tt) * py + 2 * (1 - tt) * tt * cy + tt * tt * (headY + 34);
+      const g = gx.createRadialGradient(tx, ty, 0, tx, ty, 14 - i); g.addColorStop(0, `rgba(210,240,255,${.6 - i * .07})`); g.addColorStop(1, 'rgba(120,180,255,0)');
+      gx.fillStyle = g; gx.fillRect(tx - 16, ty - 16, 32, 32);
+    }
+    gx.fillStyle = '#f4fbff'; gx.beginPath(); gx.arc(sx2, sy3, 3.6, 0, 6.283); gx.fill();
+    // a thread still tying it to him
+    gx.strokeStyle = `rgba(190,230,255,${.5 * (1 - t)})`; gx.lineWidth = 1; gx.beginPath(); gx.moveTo(px, py); gx.lineTo(sx2, sy3); gx.stroke();
+  }
+  if (G.beam > 0) {                                                         // hellfire poured back down into him
+    const mx = x, my = headY + 34, w = 18 * G.beam;
+    const dx = px - mx, dy = py - my, len = Math.hypot(dx, dy), ang = Math.atan2(dy, dx);
+    gx.translate(mx, my); gx.rotate(ang);
+    const g = gx.createLinearGradient(0, -w, 0, w);
+    g.addColorStop(0, 'rgba(120,40,255,0)'); g.addColorStop(.5, `rgba(200,120,255,${.85 * G.beam})`); g.addColorStop(1, 'rgba(120,40,255,0)');
+    gx.fillStyle = g;
+    gx.beginPath(); gx.moveTo(0, -w * .5);
+    for (let i = 0; i <= 10; i++) gx.lineTo(len * i / 10, -w * (.5 + .5 * i / 10) + Math.sin(G.anim * 30 + i) * 2);
+    for (let i = 10; i >= 0; i--) gx.lineTo(len * i / 10, w * (.5 + .5 * i / 10) + Math.sin(G.anim * 27 + i) * 2);
+    gx.closePath(); gx.fill();
+    gx.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  gx.restore();
+}
+/* ---------- baked graphics: each animation frame is drawn once, then simply stamped every frame ---------- */
+const SPR = { C: 0, q: [], hero: {}, demon: {}, tack: {} };
+const HEADS = ['ram', 'antler', 'beak', 'ears'], HERO_RUN = 16, HERO_IDLE = 6, DEMON_N = 8, TACK_N = 6;
+function bakeFrame(wU, hU, oxU, oyU, draw) {
+  const C = SPR.C, c = document.createElement('canvas');
+  c.width = Math.max(1, Math.ceil(wU * C)); c.height = Math.max(1, Math.ceil(hU * C));
+  const ctx = c.getContext('2d'); ctx.scale(C, C); ctx.translate(oxU, oyU);
+  const g0 = gx, d0 = V.dpr, s0 = gState; gx = ctx; V.dpr = C / 1.6; gState = 'bake';
+  try { draw(); } finally { gx = g0; V.dpr = d0; gState = s0; }
+  return { c, w: wU, h: hU, ox: oxU, oy: oyU };
+}
+const stamp = f => gx.drawImage(f.c, -f.ox, -f.oy, f.w, f.h);
+function spines() {
+  gx.save(); gx.strokeStyle = '#1a0605'; gx.lineWidth = 2.2; gx.lineCap = 'round';
+  for (let i = 0; i < 5; i++) { const bx = 2 + i * 3.4, by = -48 + i * 4.6; gx.beginPath(); gx.moveTo(bx, by); gx.lineTo(bx + 5, by - 8 - (i % 2) * 3); gx.stroke(); }
+  gx.restore();
+}
+function queueBakes() {
+  const C = Math.min(3.2, Math.max(1.6, V.s * V.dpr));
+  if (SPR.C && Math.abs(C - SPR.C) < .35) return;                      // already baked at about this size
+  SPR.C = C; SPR.hero = {}; SPR.demon = {}; SPR.tack = {}; SPR.q = [];
+  const hero = evo => {
+    const key = evo ? 'evo' : 'n', set = SPR.hero[key] = { run: [], idle: [], dead: null };
+    for (let i = 0; i < HERO_RUN; i++) SPR.q.push(() => { set.run[i] = bakeFrame(110, 108, 50, 98, () => drawPlayer({ x: 0, y: 0, onGround: true, slide: false, dead: false, phase: i / HERO_RUN * 6.283, evo }, 0)); });
+    for (let i = 0; i < HERO_IDLE; i++) SPR.q.push(() => { const a = G.anim; G.anim = i / HERO_IDLE * 6.283 / 2.2; set.idle[i] = bakeFrame(110, 108, 50, 98, () => drawPlayer({ x: 0, y: 0, onGround: true, slide: false, dead: false, idle: true, phase: 0, evo }, 0)); G.anim = a; });
+    SPR.q.push(() => { set.dead = bakeFrame(150, 62, 112, 42, () => drawPlayer({ x: 0, y: 0, onGround: true, slide: false, dead: true, phase: 0, evo }, 0)); });
+  };
+  const demons = evo => {
+    const key = evo ? 'evo' : 'n', kit = evo ? DEMON_EVOLVED : DEMON_KIT;
+    HEADS.forEach(h => {
+      const fr = SPR.demon[key + h] = [], tk = SPR.tack[key + h] = [];
+      for (let i = 0; i < DEMON_N; i++) SPR.q.push(() => { wearDemon(kit); fr[i] = bakeFrame(74, 106, 41, 97, () => { if (evo) spines(); drawCroucher({ x: -21, w: 42, t: i / DEMON_N * Math.PI / 2, head: h }, 0); }); wearDemon(DEMON_KIT); });
+      for (let i = 0; i < TACK_N; i++) SPR.q.push(() => { wearDemon(kit); tk[i] = bakeFrame(90, 74, 43, 67, () => drawTackler({ x: -36, w: 72, t: i / TACK_N * 6.283 / 9, head: h }, 0)); wearDemon(DEMON_KIT); });
+    });
+  };
+  hero(false); demons(false); hero(true); demons(true);
+}
+function runBakes(ms) { const t0 = performance.now(); while (SPR.q.length && performance.now() - t0 < ms) SPR.q.shift()(); }
+
+const glowSprite = (r, g, b) => sprite([[0, `rgba(${r},${g},${b},1)`], [.45, `rgba(${r},${g},${b},.35)`], [1, `rgba(${r},${g},${b},0)`]]);
+const RED_GLOW = glowSprite(255, 40, 10), PURPLE_GLOW = glowSprite(140, 60, 230), EMBER_GLOW = glowSprite(255, 110, 35);
+const FLAME = (() => {                                                  // one flame, drawn once
+  const c = document.createElement('canvas'); c.width = 32; c.height = 64; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 64, 0, 0); g.addColorStop(0, '#ffe6a8'); g.addColorStop(.45, '#ff8a2a'); g.addColorStop(1, 'rgba(255,60,10,0)');
+  x.fillStyle = g; x.beginPath(); x.moveTo(0, 64); x.quadraticCurveTo(0, 30, 16, 0); x.quadraticCurveTo(32, 30, 32, 64); x.fill(); return c;
+})();
+const BEAM = (() => {                                                   // a floodlight cone
+  const c = document.createElement('canvas'); c.width = 128; c.height = 512; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, 'rgba(255,236,205,.55)'); g.addColorStop(1, 'rgba(255,236,205,0)');
+  x.fillStyle = g; x.beginPath(); x.moveTo(56, 0); x.lineTo(72, 0); x.lineTo(128, 512); x.lineTo(0, 512); x.closePath(); x.fill();
+  const h = x.createLinearGradient(0, 0, 128, 0); h.addColorStop(0, 'rgba(0,0,0,1)'); h.addColorStop(.5, 'rgba(0,0,0,0)'); h.addColorStop(1, 'rgba(0,0,0,1)');
+  x.globalCompositeOperation = 'destination-out'; x.globalAlpha = .7; x.fillStyle = h; x.fillRect(0, 0, 128, 512); return c;
+})();
+
+let pitchC = null, pitchMeta = null;
+function bakePitch() {
+  const yBot = (V.h - V.offY) / V.s + 2, y0 = TOP - 22, hU = yBot - y0, wU = 1420, R = Math.min(V.s * V.dpr, 4.2, 8000 / wU);
+  const c = document.createElement('canvas'); c.width = Math.ceil(wU * R); c.height = Math.ceil(hU * R);
+  const ctx = c.getContext('2d'); ctx.scale(R, R); ctx.translate(260, -y0);
+  const g0 = gx, vw0 = V.vw; gx = ctx; V.vw = 5000;
+  try { drawPitch(0, yBot, true); drawBoards(); } finally { gx = g0; V.vw = vw0; }
+  pitchC = c; pitchMeta = { y0, hU, wU };
+}
+function turfDetail() {
+  const y1 = sy(0), y2 = sy(PITCH.wid);
+  [[0, 280, 120], [890, 280, 90], [975, 280, 70], [500, 280, 60], [120, 280, 50]].forEach(([x, y, r]) => {   // worn, scorched patches
+    const g = gx.createRadialGradient(x, sy(y), 0, x, sy(y), r); g.addColorStop(0, 'rgba(48,36,24,.42)'); g.addColorStop(1, 'rgba(48,36,24,0)');
+    gx.fillStyle = g; gx.beginPath(); gx.ellipse(x, sy(y), r, r * DEPTH * 1.2, 0, 0, 6.283); gx.fill();
+  });
+  for (let i = 0; i < 9000; i++) {                                      // blades and grit
+    const x = rnd(-260, 1160), y = rnd(y1, y2), l = Math.random() < .5;
+    gx.fillStyle = l ? 'rgba(120,150,90,.07)' : 'rgba(0,0,0,.12)'; gx.fillRect(x, y, rnd(.6, 1.6), rnd(.4, 1));
+  }
+  for (let x = -260; x < 1160; x += 70) {                               // mown stripes with soft edges
+    const g = gx.createLinearGradient(x, 0, x + 70, 0); const on = ((x + 260) / 70) % 2 === 0;
+    g.addColorStop(0, on ? 'rgba(255,255,230,.02)' : 'rgba(0,0,0,.05)'); g.addColorStop(.5, on ? 'rgba(255,255,230,.045)' : 'rgba(0,0,0,.08)'); g.addColorStop(1, on ? 'rgba(255,255,230,.02)' : 'rgba(0,0,0,.05)');
+    gx.fillStyle = g; gx.fillRect(x, y1, 70, y2 - y1);
+  }
+  gx.shadowColor = 'rgba(240,230,210,.45)'; gx.shadowBlur = 4;
+}
+function drawBoards() {
+  gx.font = `700 6px ${MONO}`; gx.textAlign = 'center'; gx.textBaseline = 'middle';
+  for (let i = -3; i < 11; i++) {
+    const bx = i * 110, b = boards[(i + 30) % boards.length];
+    const g = gx.createLinearGradient(0, TOP - 18, 0, TOP - 6); g.addColorStop(0, '#1a1410'); g.addColorStop(1, '#0b0908');
+    gx.fillStyle = g; gx.fillRect(bx + 3, TOP - 18, 104, 12);
+    gx.strokeStyle = '#4a2e1a'; gx.lineWidth = .8; gx.strokeRect(bx + 3.4, TOP - 17.6, 103.2, 11.2);
+    gx.shadowColor = i % 2 ? '#ff3a20' : '#ff9a50'; gx.shadowBlur = 3;
+    gx.fillStyle = i % 2 ? 'rgba(255,100,70,.85)' : 'rgba(245,180,125,.9)'; gx.fillText(b.toUpperCase(), bx + 55, TOP - 11.6);
+    gx.shadowBlur = 0;
+  }
+  gx.textBaseline = 'alphabetic';
+}
+function drawCracks(cam) {
+  gx.save(); gx.globalCompositeOperation = 'lighter';
+  cracks2.forEach(c => {
+    const cx = c.x - cam; if (cx < -80 || cx > V.vw + 80) return;
+    gx.globalAlpha = .38 + Math.sin(G.anim * 3 + c.x) * .1;
+    gx.drawImage(EMBER_GLOW, cx - c.w * .6, sy(c.y) - c.w * .14, c.w * 1.2, c.w * .28);
+  });
+  gx.restore();
+}
+function drawBeams(cam, yTop) {
+  const fade = 1 - (G.dark || 0);
+  if (fade <= .05) return;
+  gx.save(); gx.globalCompositeOperation = 'lighter';
+  [[.14, .32], [.86, -.32], [.5, 0]].forEach(([fx, ang], i) => {
+    const x = V.vw * fx - cam * .04, top = yTop, h = sy(PITCH.wid) - top + 30, w = h * .5;
+    gx.globalAlpha = (i === 2 ? .05 : .1) * fade * (.9 + Math.sin(G.anim * (7 + i * 3)) * .05 + (Math.random() < .01 ? -.4 : 0));
+    gx.save(); gx.translate(x, top); gx.rotate(ang); gx.drawImage(BEAM, -w / 2, 0, w, h); gx.restore();
+  });
+  gx.restore();
+}
+
+function drawHero() {
+  const P = G.p, spd = Math.hypot(P.vx, P.vy);
+  const pose = { x: 0, y: 0, onGround: true, slide: false, dead: P.dead, phase: P.phase, idle: !P.dead && spd < 18 };
+  pose.evo = P.evo;
+  if (G.heroEvo > 0) {                                                       // the aura's glow on the turf
+    const k = kz(P.y), x = P.x - G.cam, y = sy(P.y), r = 34 * k * (1 + G.heroEvo * .4);
+    gx.save(); gx.globalCompositeOperation = 'screen'; gx.globalAlpha = .4 * G.heroEvo; gx.drawImage(PURPLE_GLOW, x - r, y - r * .4, r * 2, r * .8); gx.restore();
+  }
+  atWorld(P.x, P.y, .68 * (1 + .14 * G.heroEvo), P.face, () => {
+    if (G.lift) gx.translate(0, -G.lift * 16);
+    if (G.hollow > 0) gx.globalAlpha = 1 - G.hollow * .55;
+    const set = SPR.hero[pose.evo ? 'evo' : 'n'];
+    let f = null;
+    if (set) {
+      if (pose.dead) f = set.dead;
+      else if (pose.idle) f = set.idle[Math.floor(G.anim * 2.2 / 6.283 * HERO_IDLE) % HERO_IDLE];
+      else f = set.run[Math.floor(((P.phase % 6.283) + 6.283) % 6.283 / 6.283 * HERO_RUN) % HERO_RUN];
+    }
+    if (f) stamp(f); else drawPlayer(pose, 0);
+  });
+}
+function drawDemon(d) {
+  const running = d.state === 'chase' || Math.hypot(d.vx, d.vy) > 40;
+  const evo = G.demonEvo, pulse = evo ? (1 + Math.sin(G.anim * 7 + d.hx) * .03 * evo) : 1;
+  if (evo > 0) {                                                             // hellfire around the evolved
+    const k = kz(d.y), x = d.x - G.cam, y = sy(d.y) - 22 * k * (1 + evo * .3), r = 30 * k * (1 + evo * .5);
+    gx.save(); gx.globalCompositeOperation = 'lighter'; gx.globalAlpha = .5 * evo; gx.drawImage(RED_GLOW, x - r, y - r, r * 2, r * 2); gx.restore();
+  }
+  if (evo > .5) wearDemon(DEMON_EVOLVED);
+  const dying = G.dying || 0;
+  if (dying) gx.globalAlpha = 1 - dying * .7;
+  atWorld(d.x, d.y, .66 * (1 + .3 * evo) * pulse, d.face, () => {
+    if (dying) { gx.translate(0, dying * 10); gx.rotate(Math.sin(G.anim * 18 + d.hx) * .12 * dying); }
+    if (G.writhe) { gx.rotate(Math.sin(G.anim * 11 + d.hx) * .09 * G.writhe); gx.translate(0, -Math.abs(Math.sin(G.anim * 5.5 + d.hy)) * 5 * G.writhe); }
+    const key = (evo > .5 ? 'evo' : 'n') + d.head;
+    if (d.state === 'lunge') {
+      const fr = SPR.tack[key], per = 6.283 / 9, f = fr && fr[Math.floor((d.t % per) / per * TACK_N) % TACK_N];
+      if (f) stamp(f); else { if (evo > .5) spines(); drawTackler({ x: -36, w: 72, t: d.t, head: d.head }, 0); }
+    } else {
+      const tt = d.t * (running ? 2.2 : 1), per = Math.PI / 2, fr = SPR.demon[key], f = fr && fr[Math.floor((tt % per) / per * DEMON_N) % DEMON_N];
+      if (f) stamp(f); else { if (evo > .5) spines(); drawCroucher({ x: -21, w: 42, t: tt, head: d.head }, 0); }
+    }
+    if (d.state === 'windup') {                                             // the tell: a flash of warning before the tackle
+      gx.save(); gx.scale(d.face, 1);
+      gx.font = 'italic 700 24px Georgia,serif'; gx.textAlign = 'center';
+      gx.shadowColor = '#ff5a2a'; gx.shadowBlur = 12 * V.dpr; gx.fillStyle = '#ffd39a';
+      gx.fillText('!', 0, -82); gx.restore();
+    }
+  });
+  if (evo > .5) wearDemon(DEMON_KIT);
+  gx.globalAlpha = 1;
+}
+function drawKeeper() {
+  const K = G.keeper;
+  if (G.demonEvo > .5) wearDemon(DEMON_EVOLVED);
+  if (G.demonEvo > 0) {                                                       // the keeper burns too
+    const k = kz(K.y), x = K.x - G.cam, y = sy(K.y) - 30 * k, r = 40 * k * (1 + G.demonEvo * .5);
+    gx.save(); gx.globalCompositeOperation = 'lighter'; gx.globalAlpha = .4 * G.demonEvo; gx.drawImage(RED_GLOW, x - r, y - r, r * 2, r * 2); gx.restore();
+  }
+  atWorld(K.x, K.y, .86 * (1 + .35 * G.demonEvo), 1, () => {
+    if (K.dive > 0) { gx.translate(0, -K.dive * 12); gx.rotate(K.dir * K.dive * 1.15); }
+    if (G.writhe) gx.rotate(Math.sin(G.anim * 9) * .08 * G.writhe);
+    const tt = G.anim * 1.4, per = Math.PI / 2, fr = SPR.demon[(G.demonEvo > .5 ? 'evo' : 'n') + 'antler'], f = fr && fr[Math.floor((tt % per) / per * DEMON_N) % DEMON_N];
+    if (f) stamp(f); else drawCroucher({ x: -21, w: 42, t: tt, head: 'antler' }, 0);
+  });
+  if (G.demonEvo > .5) wearDemon(DEMON_KIT);
+}
+function drawTheBall() {
+  const B = G.ball, sc = .7 * kz(B.y);
+  if (G.trail && G.trail.length > 1) {                                     // a hot streak behind a struck ball
+    gx.save(); gx.globalCompositeOperation = 'lighter';
+    G.trail.forEach((q, i) => {
+      const a = (i + 1) / G.trail.length, k = .7 * kz(q.y), r = 4.5 * k * a;
+      gx.globalAlpha = .45 * a; gx.drawImage(G.p.evo ? PURPLE_GLOW : EMBER_GLOW, q.x - G.cam - r * 2, sy(q.y) - q.z * .9 - 7 * k - r * 2, r * 4, r * 4);
+    });
+    gx.restore();
+  }
+  gx.save(); gx.translate(B.x - G.cam, sy(B.y) - B.z * .9 - 7 * sc); gx.scale(sc, sc);
+  drawBall(0, 0, B.rot); gx.restore();
+}
+function drawThumbs() {
+  gx.setTransform(V.dpr, 0, 0, V.dpr, 0, 0);
+  const st = G.stick, cx = st.on ? st.ox : 78, cy = st.on ? st.oy : V.ctrlY;
+  gx.globalAlpha = V.overlay ? .75 : 1;
+  gx.fillStyle = 'rgba(8,9,11,.35)'; gx.beginPath(); gx.arc(cx, cy, 50, 0, 6.283); gx.fill();
+  gx.strokeStyle = 'rgba(240,220,192,.4)'; gx.lineWidth = 1.5;
+  gx.beginPath(); gx.arc(cx, cy, 50, 0, 6.283); gx.stroke();
+  gx.fillStyle = 'rgba(240,220,192,.3)';
+  gx.beginPath(); gx.arc(cx + st.x * 46, cy + st.y * 46, 20, 0, 6.283); gx.fill();
+  const bx = V.w - 82, by = V.ctrlY, c = G.p.charging ? Math.min(1, G.p.charge) : 0;
+  gx.fillStyle = G.p.charging ? 'rgba(239,171,117,.4)' : 'rgba(240,220,192,.16)';
+  gx.beginPath(); gx.arc(bx, by, 46, 0, 6.283); gx.fill();
+  if (c) { gx.strokeStyle = G.p.charge > 1 ? '#ff4630' : '#ffb35a'; gx.lineWidth = 4; gx.beginPath(); gx.arc(bx, by, 44, -Math.PI / 2, -Math.PI / 2 + c * 6.283); gx.stroke(); }
+  gx.fillStyle = 'rgba(245,239,229,.85)'; gx.font = `700 11px ${MONO}`; gx.textAlign = 'center'; gx.textBaseline = 'middle';
+  gx.fillText('SHOOT', bx, by); gx.textBaseline = 'alphabetic'; gx.globalAlpha = 1;
+}
+
+function gLoop(t) {
+  if (gState === 'off') return;
+  const dt = gLast ? Math.min(.05, (t - gLast) / 1000) : 0; gLast = t;
+  if (SPR.q.length) runBakes(gState === 'ready' || gState === 'evolve' ? 6 : 3);
+  sampleFx(dt);
+  if (dt) { fxEma = fxEma * .95 + dt * .05; if (!lowFx && fxEma > .034) { lowFx = true; const w = $('.aura-warp'); if (w) w.style.display = 'none'; } }
+  if (!G.paused && gState !== 'won' && gState !== 'over') update(dt);
+  else if (gState === 'over' || gState === 'won') G.anim += dt;
+  drawWorld();
+  gRAF = requestAnimationFrame(gLoop);
+}
+
+
+/* ---------- drawing helpers ---------- */
+function limb(x1, y1, x2, y2, w, c) { gx.strokeStyle = c; gx.lineWidth = w; gx.beginPath(); gx.moveTo(x1, y1); gx.lineTo(x2, y2); gx.stroke(); }
+const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+function repeat(period, offset, from, to, fn) {
+  let x = -(((offset % period) + period) % period);
+  for (; x < to; x += period) if (x + period > from) fn(x);
+}
+
+function drawFlame(x, y, w, h, t) {
+  const gr = gx.createLinearGradient(0, y, 0, y - h);
+  gr.addColorStop(0, '#ffe6a8'); gr.addColorStop(.45, '#ff8a2a'); gr.addColorStop(1, 'rgba(255,60,10,0)');
+  gx.fillStyle = gr; gx.beginPath(); gx.moveTo(x - w / 2, y);
+  gx.quadraticCurveTo(x - w / 2, y - h * .55, x + Math.sin(t) * w * .3, y - h);
+  gx.quadraticCurveTo(x + w / 2, y - h * .55, x + w / 2, y); gx.fill();
+}
+
+function drawPlayer(P, gy) {
+  const x = P.x, base = gy - P.y;
+  const { skin, skinD, kit, kitD, kitDD, sock, boot } = P.evo ? HERO_DARK : HERO_KIT;
+  let hip, sh, legs = [], arms = [], head, pose = 'run';
+  if (P.dead) pose = 'dead'; else if (gState === 'ready' || P.idle) pose = 'idle'; else if (P.slide) pose = 'slide'; else if (!P.onGround) pose = 'jump';
+
+  gx.save(); gx.lineCap = 'round'; gx.lineJoin = 'round';
+  if (pose === 'dead') { gx.translate(x, base - 3); gx.rotate(-1.38); gx.translate(-x, -(base - 3)); }
+  gx.shadowColor = P.evo ? 'rgba(170,90,255,.8)' : 'rgba(255,130,50,.45)'; gx.shadowBlur = (P.evo ? 11 : 7) * V.dpr;
+
+  if (pose === 'slide') {
+    hip = [x - 6, base - 11]; sh = [x - 25, base - 25];
+    legs = [{ k: [x + 12, base - 8], f: [x + 31, base - 5] }, { k: [x + 3, base - 2], f: [x - 8, base - 2] }];
+    arms = [{ e: [x - 33, base - 14], h: [x - 37, base - 3] }, { e: [x - 30, base - 16], h: [x - 41, base - 7] }];
+    head = [x - 30, base - 33];
+  } else if (pose === 'jump') {
+    hip = [x, base - 40]; sh = [x + 5, base - 63];
+    legs = [{ k: [x + 14, base - 30], f: [x + 8, base - 16] }, { k: [x + 6, base - 26], f: [x - 7, base - 15] }];
+    arms = [{ e: [x + 15, base - 66], h: [x + 23, base - 75] }, { e: [x - 8, base - 63], h: [x - 15, base - 71] }];
+    head = [x + 8, base - 72];
+  } else if (pose === 'idle') {
+    const br = Math.sin(G.anim * 2.2) * .8;
+    hip = [x, base - 38 + br * .3]; sh = [x + 1, base - 62 + br];
+    legs = [{ k: [x + 10, base - 22], f: [x + 15, base - 15] }, { k: [x - 3, base - 19], f: [x - 5, base] }];  // front foot up on the ball
+    arms = [{ e: [sh[0] + 10, sh[1] + 9], h: [hip[0] + 5, hip[1] - 5] }, { e: [sh[0] - 9, sh[1] + 9], h: [hip[0] - 4, hip[1] - 5] }];  // hands on hips
+    head = [sh[0] + 1, sh[1] - 10];
+  } else {
+    const ph = P.phase, bob = Math.abs(Math.sin(ph)) * 2.2;
+    hip = [x, base - 38 - bob]; sh = [x + 5, base - 61 - bob];
+    for (let i = 0; i < 2; i++) {
+      const a = Math.sin(ph + i * Math.PI), c = Math.cos(ph + i * Math.PI);
+      const th = a * .8, k = [hip[0] + Math.sin(th) * 19, hip[1] + Math.cos(th) * 19];
+      const sa = th - (.25 + .95 * Math.max(0, c));
+      legs.push({ k, f: [k[0] + Math.sin(sa) * 19, Math.min(base, k[1] + Math.cos(sa) * 19)] });
+      const aa = -a * .85, e = [sh[0] + Math.sin(aa) * 12, sh[1] + Math.cos(aa) * 12];
+      arms.push({ e, h: [e[0] + Math.sin(aa + 1.3) * 10, e[1] + Math.cos(aa + 1.3) * 10] });
+    }
+    head = [sh[0] + 3, sh[1] - 10];
+  }
+
+  const leg = (l, back) => {
+    const m = lerp(hip, l.k, .5);
+    limb(hip[0], hip[1], m[0], m[1], 10, back ? kitDD : kitD);             // shorts
+    limb(m[0], m[1], l.k[0], l.k[1], 7, back ? skinD : skin);              // thigh
+    const s1 = lerp(l.k, l.f, .25);
+    limb(l.k[0], l.k[1], s1[0], s1[1], 6.4, back ? skinD : skin);
+    limb(s1[0], s1[1], l.f[0], l.f[1], 6.4, back ? '#bfb6a6' : sock);      // sock
+    limb(l.f[0] - 1, l.f[1] - 1, l.f[0] + 5, l.f[1] - .5, 5, boot);        // boot
+  };
+  const arm = (a, back) => {
+    const m = lerp(sh, a.e, .45);
+    limb(sh[0], sh[1], m[0], m[1], 8, back ? kitDD : kitD);                // sleeve
+    limb(m[0], m[1], a.e[0], a.e[1], 5.4, back ? skinD : skin);
+    limb(a.e[0], a.e[1], a.h[0], a.h[1], 4.8, back ? skinD : skin);
+  };
+  leg(legs[1], true); arm(arms[1], true);
+  const sg = gx.createLinearGradient(hip[0], hip[1], sh[0], sh[1]);
+  sg.addColorStop(0, kitD); sg.addColorStop(1, kit);
+  limb(hip[0], hip[1] - 2, sh[0], sh[1], 16, sg);                         // shirt
+  gx.shadowBlur = 0;
+  gx.fillStyle = 'rgba(70,52,36,.55)';                                     // mud on the kit
+  [[.3, -3], [.55, 3], [.75, -1]].forEach(([t, o]) => { const m = lerp(hip, sh, t); gx.beginPath(); gx.arc(m[0] + o, m[1], 1.1, 0, 6.283); gx.fill(); });
+  if (pose === 'run' || pose === 'idle' || pose === 'jump') {
+    const m = lerp(hip, sh, .58);
+    gx.fillStyle = '#1b1712'; gx.font = 'bold 11px Georgia,serif'; gx.textAlign = 'center';
+    gx.fillText('1', m[0] - 5, m[1] + 4);
+  }
+  gx.shadowBlur = 7 * V.dpr;
+  leg(legs[0], false); arm(arms[0], false);
+  // head and messy dark hair
+  gx.fillStyle = skin; gx.beginPath(); gx.arc(head[0], head[1], 7.4, 0, 6.283); gx.fill();
+  gx.shadowBlur = 0;
+  gx.fillStyle = '#16100c'; gx.beginPath();
+  gx.arc(head[0] - 1, head[1] - 1.5, 7.6, Math.PI * .85, Math.PI * 2.05);
+  for (let i = 0; i < 6; i++) { const an = Math.PI * (.9 + i * .22); gx.lineTo(head[0] - 1 + Math.cos(an) * 10.5, head[1] - 2 + Math.sin(an) * 10.5); gx.lineTo(head[0] - 1 + Math.cos(an + .11) * 7, head[1] - 2 + Math.sin(an + .11) * 7); }
+  gx.closePath(); gx.fill();
+  gx.fillStyle = skinD; gx.beginPath(); gx.arc(head[0] - 1.5, head[1] + 1, 1.6, 0, 6.283); gx.fill(); // ear
+  if (P.evo) { gx.shadowColor = '#c27dff'; gx.shadowBlur = 12 * V.dpr; gx.fillStyle = '#ead2ff'; gx.beginPath(); gx.arc(head[0] + 4.5, head[1] - 1, 1.5, 0, 6.283); gx.fill(); }  // eyes of the aura
+  gx.restore();
+}
+
+function drawBall(bx, by, rot) {
+  gx.save(); gx.translate(bx, by); gx.rotate(rot);
+  gx.shadowColor = 'rgba(0,0,0,.6)'; gx.shadowBlur = 4 * V.dpr;
+  const gr = gx.createRadialGradient(-2.5, -2.5, 1, 0, 0, 7.5);
+  gr.addColorStop(0, '#efe3cc'); gr.addColorStop(1, '#8f7c60');
+  gx.fillStyle = gr; gx.beginPath(); gx.arc(0, 0, 7, 0, 6.283); gx.fill();
+  gx.shadowBlur = 0; gx.clip();
+  gx.fillStyle = '#1d1814'; gx.beginPath();
+  for (let i = 0; i < 5; i++) { const a = i * 1.2566 - 1.57; gx.lineTo(Math.cos(a) * 2.8, Math.sin(a) * 2.8); }
+  gx.fill();
+  for (let i = 0; i < 5; i++) { const a = i * 1.2566 + .63; gx.beginPath(); gx.arc(Math.cos(a) * 6.6, Math.sin(a) * 6.6, 2.2, 0, 6.283); gx.fill(); }
+  gx.restore();
+}
+
+function stripes(x1, y1, x2, y2, w) {
+  limb(x1, y1, x2, y2, w, STRIPE_A);
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+  gx.save(); gx.lineCap = 'butt'; gx.shadowBlur = 0;
+  for (let i = 1; i <= 3; i++) {
+    const t = i / 4, mx = x1 + dx * t, my = y1 + dy * t, px = -dy / len * w * .46, py = dx / len * w * .46;
+    limb(mx - px, my - py, mx + px, my + py, w * .2, STRIPE_B);
+  }
+  gx.restore();
+}
+
+function skull(hx, hy, kind, scale) {
+  gx.save(); gx.translate(hx, hy); gx.scale(-scale, scale);   // drawn facing right, flipped to face the player
+  gx.strokeStyle = BONE; gx.lineCap = 'round';
+  if (kind === 'ram') { gx.lineWidth = 3.2; gx.beginPath(); gx.arc(-3, -3, 6, Math.PI * 1.05, Math.PI * 2.55); gx.stroke(); }
+  else if (kind === 'antler') {
+    gx.lineWidth = 1.8; gx.beginPath();
+    gx.moveTo(-2, -6); gx.lineTo(-6, -21); gx.moveTo(-4, -13); gx.lineTo(-12, -17); gx.moveTo(-5, -18); gx.lineTo(-1, -25);
+    gx.moveTo(2, -6); gx.lineTo(4, -19); gx.moveTo(3, -13); gx.lineTo(10, -16); gx.stroke();
+  } else if (kind === 'ears') {
+    gx.fillStyle = '#b8a27f';
+    gx.beginPath(); gx.ellipse(-4, -14, 2.6, 10, -.25, 0, 6.283); gx.fill();
+    gx.beginPath(); gx.ellipse(0, -14, 2.4, 9, .15, 0, 6.283); gx.fill();
+  }
+  gx.fillStyle = FURD; gx.beginPath(); gx.ellipse(-4, 4, 8, 7, 0, 0, 6.283); gx.fill();   // shaggy ruff
+  const gr = gx.createLinearGradient(0, -7, 0, 7);
+  gr.addColorStop(0, '#ecdcbd'); gr.addColorStop(1, '#a28d68');
+  gx.fillStyle = gr; gx.beginPath();
+  if (kind === 'beak') { gx.moveTo(-6, -6); gx.quadraticCurveTo(3, -9, 7, -3); gx.lineTo(19, 4); gx.lineTo(7, 4); gx.quadraticCurveTo(-6, 7, -7, 0); }
+  else { gx.moveTo(-6, -6); gx.quadraticCurveTo(2, -9, 6, -4); gx.lineTo(15, 1); gx.quadraticCurveTo(15, 4, 11, 4); gx.lineTo(2, 6); gx.quadraticCurveTo(-6, 6, -7, 0); }
+  gx.closePath(); gx.fill();
+  gx.fillStyle = '#120b08'; gx.beginPath(); gx.ellipse(1, -2, 2.7, 2.1, 0, 0, 6.283); gx.fill();
+  gx.shadowColor = EYE; gx.shadowBlur = 9 * V.dpr; gx.fillStyle = EYE;
+  gx.beginPath(); gx.arc(1.5, -2, 1.15, 0, 6.283); gx.fill();
+  gx.restore();
+}
+
+function drawCroucher(o, gy) {
+  const x = o.x, w = o.w, t = o.t, bob = Math.sin(t * 6) * 1.2, sw = Math.sin(t * 4 + 1) * 2;
+  const hip = [x + w * .62, gy - 27 + bob], sh = [x + w * .34, gy - 46 + bob];
+  gx.save(); gx.lineCap = 'round'; gx.lineJoin = 'round';
+  gx.shadowColor = 'rgba(255,110,40,.35)'; gx.shadowBlur = 6 * V.dpr;
+  limb(hip[0], hip[1], hip[0] + 8, gy - 13, 6, FURD); limb(hip[0] + 8, gy - 13, hip[0] + 5, gy - 1, 5, FURD);
+  limb(sh[0] + 2, sh[1] + 2, sh[0] - 3, gy - 21, 4.5, FURD); limb(sh[0] - 3, gy - 21, sh[0] - 8, gy - 5 + Math.sin(t * 4) * 1.5, 4, FURD);
+  limb(hip[0] - 2, hip[1], hip[0] + 2, hip[1] + 6, 12, '#1a0f0b');
+  stripes(hip[0], hip[1] - 2, sh[0], sh[1], 14);
+  gx.strokeStyle = FURD; gx.lineWidth = 1.2;                                 // tattered rags
+  for (let i = 0; i < 4; i++) { const m = lerp(hip, sh, .2 + i * .18); gx.beginPath(); gx.moveTo(m[0], m[1] + 5); gx.lineTo(m[0] + Math.sin(t * 5 + i) * 1.5, m[1] + 11); gx.stroke(); }
+  limb(hip[0], hip[1], hip[0] - 4, gy - 13, 6.5, FUR); limb(hip[0] - 4, gy - 13, hip[0] - 1, gy - 1, 5.5, FUR);
+  limb(hip[0] - 2, gy - 1, hip[0] - 8, gy - 1, 3, '#140d09');
+  limb(sh[0], sh[1] + 1, sh[0] - 9, gy - 24, 5, FUR); limb(sh[0] - 9, gy - 24, sh[0] - 14 + sw, gy - 8, 4.5, FUR);
+  gx.strokeStyle = BONE; gx.lineWidth = 1.2; gx.shadowBlur = 0;
+  for (let i = 0; i < 3; i++) { gx.beginPath(); gx.moveTo(sh[0] - 14 + sw, gy - 8); gx.lineTo(sh[0] - 18 + sw + i * 2, gy - 3 + i); gx.stroke(); }
+  skull(sh[0] - 4, sh[1] - 7, o.head, 1.05);
+  gx.restore();
+}
+
+function drawTackler(o, gy) {
+  const x = o.x, w = o.w, t = o.t, hip = [x + w * .55, gy - 9], sh = [x + w * .8, gy - 24];
+  gx.save(); gx.lineCap = 'round'; gx.lineJoin = 'round';
+  gx.shadowColor = 'rgba(255,110,40,.35)'; gx.shadowBlur = 6 * V.dpr;
+  limb(sh[0], sh[1] + 2, x + w * .95, gy - 10, 4.5, FURD); limb(x + w * .95, gy - 10, x + w, gy - 1, 4, FURD);
+  limb(hip[0], hip[1], hip[0] + 2, gy - 3, 6, FURD); limb(hip[0] + 2, gy - 3, hip[0] - 12, gy - 2, 5, FURD);
+  stripes(hip[0], hip[1], sh[0], sh[1], 13);
+  limb(hip[0], hip[1], x + w * .27, gy - 6, 7, FUR); limb(x + w * .27, gy - 6, x + 7, gy - 7, 6, FUR);   // studs-up leg
+  limb(x + 7, gy - 10, x + 2, gy - 4, 4.5, '#140d09');
+  gx.fillStyle = BONE; [0, 1, 2].forEach(i => { gx.beginPath(); gx.arc(x + 1 + i * .5, gy - 9 + i * 2.5, .9, 0, 6.283); gx.fill(); });
+  const r = Math.sin(t * 9) * 2;
+  limb(sh[0], sh[1], sh[0] - 6, sh[1] - 10 + r, 4.5, FUR); limb(sh[0] - 6, sh[1] - 10 + r, sh[0] - 14, sh[1] - 14 + r, 4, FUR);
+  skull(sh[0] + 2, sh[1] - 8, o.head, 1);
+  gx.restore();
+}
+
+
+if ('serviceWorker' in navigator && window.self === window.top && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('/sw.js').catch(() => {});
+/* first paint: a short burst of static, then the picture tunes in */
+setScene(false);
+function tuneIn() {
+  intro.classList.add('ready');
+  if (reduce) return;
+  setStatic(true); staticCv.style.opacity = .85;
+  staticCv.animate([{ opacity: .85 }, { opacity: 0 }], { duration: 700, easing: 'ease-out', fill: 'forwards' }).finished
+    .then(() => { setStatic(false); staticCv.style.opacity = ''; cancel(staticCv); });
+}
+intro.complete ? tuneIn() : intro.addEventListener('load', tuneIn, { once: true });
+</script>
+</body>
+</html>
