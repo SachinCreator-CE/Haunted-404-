@@ -44,8 +44,19 @@ h1{margin:0;font:italic 400 clamp(46px,9vw,80px)/.95 var(--serif);letter-spacing
 .enter svg{width:13px;height:13px}
 .hint{margin:12px 0 0;font-size:13px;color:var(--dim)}
 .hint code{font-size:12px}
+/* the second way in: an address bar for a page that doesn't exist */
+.or{margin:28px 0 9px;font-size:10px;color:var(--dim)}
+.addr{display:flex;align-items:stretch;max-width:540px;min-height:50px;border:1px solid #ffffff33;border-radius:2px;background:var(--panel)}
+.addr:focus-within{border-color:#ffc27f}
+.addr-pre{display:flex;align-items:center;padding:0 0 0 14px;font:13px var(--mono);color:var(--dim);white-space:nowrap;cursor:text}
+.addr input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font:16px "Helvetica Neue",Arial,sans-serif;padding:0 12px 0 1px;outline:none}
+.addr input::placeholder{color:#8a8175}
+.addr button{flex:none;min-width:66px;background:#ffffff12;color:var(--paper);border:0;border-left:1px solid #ffffff33;font-size:11px;cursor:pointer}
+.addr button:hover{background:#ffffff24;color:#fff}
+@media (max-width:420px){.addr-pre .host{display:none}.addr-pre{padding-left:12px}}
 .soul{margin:22px 0 0;font-size:11px;color:#c58cff;display:flex;align-items:center;gap:10px}
 .soul svg{width:26px;height:13px;flex:none}
+.soul[hidden]{display:none}
 
 h2{margin:64px 0 14px;font:italic 400 clamp(30px,5vw,40px)/1.05 var(--serif);letter-spacing:-.01em;scroll-margin-top:20px}
 h2 + p{margin-top:0}
@@ -80,7 +91,13 @@ footer a:hover{color:var(--paper)}
     <h1>The lost fixture</h1>
     <p class="intro">A haunted football 404 page. Go to any address on this site that doesn't exist and the broadcast from the Hollow Ground cuts in: the last tape of a 4–4 match, and a match you have to finish yourself against eleven demons.</p>
     <a class="enter mono" href="/the-lost-fixture">Take me to the 404 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></a>
-    <p class="hint">Or type any made-up address after the site name, like <code>/where-am-i</code>. Turn your sound on.</p>
+    <p class="or mono" id="fake-label">Or type a page that doesn't exist</p>
+    <form class="addr" action="/the-lost-fixture" method="get" autocomplete="off" aria-labelledby="fake-label">
+      <label class="addr-pre" for="fake"><span class="host">haunted-404.vercel.app</span>/</label>
+      <input id="fake" name="q" type="text" inputmode="url" enterkeyhint="go" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="where-am-i" aria-label="Type a made-up address" aria-describedby="fake-hint">
+      <button class="mono" type="submit">Go</button>
+    </form>
+    <p class="hint" id="fake-hint">Anything works: a fake website, a typo, a page that was never there. It opens the 404. Turn your sound on.</p>
     <p class="soul mono" hidden><svg viewBox="0 0 52 26" aria-hidden="true"><path d="M2 13Q26-6 50 13Q26 32 2 13z" fill="#140a1c" stroke="#a070ff" stroke-width="2"/><circle cx="26" cy="13" r="7" fill="#9b5cff"/><ellipse cx="26" cy="13" rx="1.8" ry="6" fill="#050008"/></svg><span>Soul status: not returned. Something on the 404 is still watching.</span></p>
 
     <h2 id="case">The brief, and how it's met</h2>
@@ -190,6 +207,19 @@ assets/          the two scenes, the link preview and the demon voice lines</pre
 </div>
 <script>
 try { if (localStorage.getItem('hkSoul') === '1') document.querySelector('.soul').hidden = false; } catch (e) {}
+/* the address bar: whatever you type goes after this site's name, and a page that isn't there opens the 404 */
+(() => {
+  const form = document.querySelector('.addr'), box = document.getElementById('fake');
+  const web = /^https?:$/.test(location.protocol), base = web ? location.origin : 'https://haunted-404.vercel.app';
+  if (web) form.querySelector('.host').textContent = location.host;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let q = box.value.trim().replace(/^[a-z][a-z0-9+.-]*:\/\//i, '');            // drop https:// and the like
+    for (const h of [location.host, 'haunted-404.vercel.app']) if (h && q.toLowerCase().startsWith(h.toLowerCase())) { q = q.slice(h.length); break; }
+    q = q.replace(/^\/+/, '') || box.placeholder;
+    location.href = base + '/' + q.split('/').map(s => encodeURIComponent(s)).join('/');
+  });
+})();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('/sw.js').catch(() => {});
 </script>
 </body>
