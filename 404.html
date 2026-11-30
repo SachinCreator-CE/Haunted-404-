@@ -656,7 +656,7 @@ soundBtn.addEventListener('click', () => {
 /* ---------- the demon's voice: the browser's own speech, dragged down low, over a growl ---------- */
 const voiceBox = $('.voice'), voiceText = $('.voice p'), possess = $('.possess');
 const canSpeak = 'speechSynthesis' in window;
-let demonVoice = null, lastLine = 0, lineTimers = [];
+let demonVoice = null, lastLine = 0, lineEnd = 0, lineTimers = [];
 function pickVoice() {
   if (!canSpeak) return null;
   const vs = speechSynthesis.getVoices(); if (!vs.length) return null;
@@ -816,7 +816,7 @@ const lineMs = text => { const b = voiceBufs[VOICE[text]]; return b ? b.duration
 function speak(text, opts = {}) {
   const now = performance.now();
   if (!opts.force && now - lastLine < (opts.gap || 2600)) return;
-  lastLine = now;
+  lastLine = now; lineEnd = now + lineMs(text) / (opts.rate || 1);
   showCaption(text, Math.max(900, lineMs(text) - 450), opts.who);
   if (!soundOn) return;
   const buf = voiceBufs[VOICE[text]], a = audio();
@@ -1268,7 +1268,7 @@ armIdle();
 let firstLook = false;
 function foreshadow() { if (firstLook || reduce) return; firstLook = true; setTimeout(() => { if (!onIntro()) return; peepOpen(peeps.slice(0, 2), true); setTimeout(() => { peeps.slice(0, 2).forEach(e => { e.classList.add('shut'); setTimeout(() => e.classList.remove('on'), 160); }); }, 2300); }, 5200); }
 /* her eye, in the ball, once she has your soul */
-const QEYE = { open: 0, target: 0, blink: 0, nextBlink: 3, px: 0, py: 0, hover: false, whispered: false, raf: 0, last: 0 };
+const QEYE = { open: 0, target: 0, blink: 0, nextBlink: 3, px: 0, py: 0, hover: false, whispered: false, raf: 0, last: 0, quiet: 0, wt: 0 };
 function eyeLoop(t) {
   QEYE.raf = 0;
   if (!main.classList.contains('watching') || !onIntro() || document.hidden) return;
@@ -1314,11 +1314,15 @@ function watch(open) {
   main.classList.add('watching'); QEYE.target = open; if (reduce) QEYE.open = open;
   if (!QEYE.raf) QEYE.raf = requestAnimationFrame(eyeLoop);
 }
-$('.ball').addEventListener('pointerenter', () => {
-  QEYE.hover = true;
-  if (main.classList.contains('watching') && !QEYE.whispered && onIntro()) { QEYE.whispered = true; speak('Always.', { force: true, whisper: true, who: 'The Static Queen' }); }
-});
-$('.ball').addEventListener('pointerleave', () => { QEYE.hover = false; });
+function eyeWhisper() {                               // touch her eye and she answers, but never over her own lines
+  clearTimeout(QEYE.wt);
+  if (QEYE.whispered || !QEYE.hover || !main.classList.contains('watching') || !onIntro()) return;
+  const w = Math.max(QEYE.quiet, lineEnd) - performance.now();
+  if (w > 0) { QEYE.wt = setTimeout(eyeWhisper, w + 250); return; }
+  QEYE.whispered = true; speak('Always.', { force: true, whisper: true, who: 'The Static Queen' });
+}
+$('.ball').addEventListener('pointerenter', () => { QEYE.hover = true; eyeWhisper(); });
+$('.ball').addEventListener('pointerleave', () => { QEYE.hover = false; clearTimeout(QEYE.wt); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && main.classList.contains('watching') && !QEYE.raf) QEYE.raf = requestAnimationFrame(eyeLoop); });
 /* the tab */
 const iconEl = document.querySelector('link[rel="icon"]'), plainIcon = iconEl ? iconEl.href : '';
@@ -1344,7 +1348,7 @@ const ghostH1 = $('.ghost-h1');
 /* after the Red Card: she says goodbye, and doesn't mean it */
 async function epilogue() {
   if (!freed) return;
-  main.classList.add('epi');
+  main.classList.add('epi'); QEYE.quiet = performance.now() + 12100;   // her three lines run about twelve seconds
   const alive = () => onIntro() || (main.classList.remove('epi'), false);   // pressing play cuts her off
   baseTitle = '404 · The page is free'; document.title = baseTitle;
   await wait(1100); if (!alive()) return;
@@ -1362,7 +1366,7 @@ async function epilogue() {
 /* coming back: she remembers */
 if (SOUL) {
   baseTitle = '404 · You came back'; document.title = baseTitle; setIcon(EYE_ICON);
-  watch(0); setTimeout(() => { if (onIntro()) QEYE.target = 1; }, 2600);
+  watch(0); setTimeout(() => { if (onIntro()) QEYE.target = 1; }, 2600); QEYE.quiet = performance.now() + 6200;
   let greeted = false;
   setTimeout(() => { if (onIntro() && !greeted) showCaption('You came back. I kept your seat.', 2600, 'The Static Queen'); }, 3200);
   const greet = e => {
