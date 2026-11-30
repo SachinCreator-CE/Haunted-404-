@@ -2565,11 +2565,11 @@ const SECRET = [
 let secretAt = 0,
   typed = '';
 addEventListener('keydown', (e) => {
-  if (bloodMoon || gState !== 'off' || (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName))) return;
+  if (gState !== 'off' || (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName))) return;
   secretAt = e.code === SECRET[secretAt] ? secretAt + 1 : e.code === SECRET[0] ? 1 : 0;
   typed = (typed + (e.key || '')).slice(-6).toLowerCase();
-  if (secretAt === SECRET.length || typed.endsWith('666')) unlockBloodMoon();
-  if (typed.endsWith('777')) armRedCard();
+  if (!bloodMoon && (secretAt === SECRET.length || typed.endsWith('666'))) unlockBloodMoon();
+  if (typed.endsWith('777')) armRedCard(); // Tape 7 still works after the blood moon
 });
 /* the seventh tape: straight to 7–4 and the Red Card, for anyone who knows (or types /777) */
 let skipRed = false;
