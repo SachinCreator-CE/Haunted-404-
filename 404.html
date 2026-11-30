@@ -441,7 +441,7 @@ const scenes = {
     chip: '404', kick: 'Transmission lost', h1: 'The lost fixture',
     line: ['You were looking for ', 'path', '. The broadcast from the Hollow Ground cut out at 4–4 in stoppage time, and that page went down with it. One tape survived.'],
     btn: 'Play the last tape', status: 'No signal', label: 'Signal lost',
-    ticker: ['Page {p} not found', 'Last signal: 90+4′, My Team 4 – 4 Demon FC', 'Floodlights still on', 'Do not adjust your set', 'One tape recovered from the stands', 'Old remotes still remember the code', 'Press play to watch the last transmission']
+    ticker: ['Page {p} not found', 'Last signal: 90+4′, My Team 4 – 4 Demon FC', 'Short on time? Type 777 to skip to the Red Card', 'Floodlights still on', 'Do not adjust your set', 'One tape recovered from the stands', 'Old remotes still remember the code', 'Press play to watch the last transmission']
   },
   match: {
     chip: "90+4′", kick: 'Last transmission · tape 1 of 1', h1: 'One against eleven',
@@ -452,6 +452,8 @@ const scenes = {
 };
 let SOUL = false, freed = false;
 try { SOUL = localStorage.getItem('hkSoul') === '1'; } catch (e) {}
+let BACKN = 0;                                   // how many times you have come back since she kept your soul
+if (SOUL) { BACKN = 1; try { BACKN = (+localStorage.getItem('hkBack') || 0) + 1; localStorage.setItem('hkBack', String(BACKN)); } catch (e) {} }
 scenes.free = {
   chip: '404', kick: 'Signal restored', h1: 'The page is free. You are not.',
   line: ['The match is over and the broadcast is back, but nothing lives at ', 'path', '. The pitch is quiet again. Something on it kept a piece of you.'],
@@ -464,6 +466,11 @@ scenes.back = {
   btn: 'Play the last tape', status: 'Watching', label: 'Soul not returned',
   ticker: ['Page {p} not found', 'Welcome back', 'Your seat is still warm', 'Soul status: not returned', 'She remembers you', 'The tape is waiting', 'Press play if you dare']
 };
+/* every return is a little worse than the last */
+const BACK_LINE = ['You came back. I kept your seat.', 'There you are. I can see you.', 'You came looking for something you lost. Everything lost ends up here.'][Math.min(Math.max(BACKN, 1), 3) - 1];
+if (BACKN === 2) Object.assign(scenes.back, { kick: 'Second return', h1: 'You came back again', line: ['You were looking for ', 'path', ' again. The Hollow Ground kept your seat, and every eye in it is on you.'] });
+if (BACKN >= 3) Object.assign(scenes.back, { kick: 'Return ' + BACKN, h1: 'You never left', line: ['You were looking for ', 'path', '. You always are. Everything lost ends up here, and so do you.'] });
+if (BACKN >= 2) scenes.back.ticker = ['Page {p} not found', 'You have come back ' + BACKN + ' times', 'She is counting'].concat(scenes.back.ticker.slice(1));
 const playIcon = '<path d="M6 4l14 8-14 8z" fill="currentColor"/>';
 const rewIcon = '<path d="M11 5L3 12l8 7zM21 5l-8 7 8 7z" fill="currentColor"/>';
 function setCopy(s, entered) {
@@ -1365,14 +1372,18 @@ async function epilogue() {
 }
 /* coming back: she remembers */
 if (SOUL) {
-  baseTitle = '404 · You came back'; document.title = baseTitle; setIcon(EYE_ICON);
-  watch(0); setTimeout(() => { if (onIntro()) QEYE.target = 1; }, 2600); QEYE.quiet = performance.now() + 6200;
+  baseTitle = BACKN >= 3 ? '404 · Everything lost ends up here' : BACKN === 2 ? '404 · I can see you' : '404 · You came back'; document.title = baseTitle; setIcon(EYE_ICON);
+  watch(0); setTimeout(() => { if (onIntro()) QEYE.target = 1; }, BACKN >= 3 ? 400 : 2600);
+  const capMs = Math.max(2600, BACK_LINE.length * 70);
+  QEYE.quiet = performance.now() + 3600 + capMs;
+  const stare = () => { if (BACKN >= 2 && onIntro()) { peepOpen(peeps, true); setTimeout(() => { if (onIntro()) peepClose(); }, 4200); } };   // the whole stand turns to look
   let greeted = false;
-  setTimeout(() => { if (onIntro() && !greeted) showCaption('You came back. I kept your seat.', 2600, 'The Static Queen'); }, 3200);
+  const BACK_WHO = BACKN >= 2 ? undefined : 'The Static Queen';             // after the first return, the whole of Demon FC greets you
+  setTimeout(() => { if (onIntro() && !greeted) { showCaption(BACK_LINE, capMs, BACK_WHO); stare(); } }, 3200);
   const greet = e => {
     if (e.target.closest && e.target.closest('.ball, .ctas, a, .lostnav')) return;
     greeted = true; removeEventListener('pointerdown', greet, true); removeEventListener('keydown', greet, true);
-    if (onIntro()) speakReady('You came back. I kept your seat.', { who: 'The Static Queen' });
+    if (onIntro()) { speakReady(BACK_LINE, { who: BACK_WHO }); stare(); if (BACKN >= 3) thunder(.5); }
   };
   addEventListener('pointerdown', greet, true); addEventListener('keydown', greet, true);
 }

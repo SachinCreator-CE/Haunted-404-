@@ -23,7 +23,7 @@ The page also explains the error in plain words, in English, Hindi and Spanish, 
 5. **At 7–4 the Red Card comes.** A red demon climbs out of the pitch, eats all of Demon FC and fights you side-on, Shadow Fight style: his giant sword and fireballs against your bare hands. Your fists can't hurt him, and he cuts you down.
 6. **Half demon.** As you lie on the turf, the Static Queen rises on her throne and pours herself into you. Half your body becomes hers, and you get up with a shadow axe. Now he bleeds.
 7. **The last light.** When he is nearly finished, the axe drains every floodlight and every voice in the stands into one huge ball of energy and throws it at him. The Red Card is gone, the signal comes back, and the pitch comes alive again: lights up, confetti, fireworks, and the skeletons in the stands turn back into people. Then the match is over for good: the page counts down and takes you back to the 404, where you can go home, go back or type an address.
-8. **She doesn't let go.** Back on the 404, the Static Queen speaks one last time: *"The page is free. But I still have your soul. And I will be watching."* The 0 in the 404 opens into her eye and follows your cursor, every pair of eyes in the stands opens at once, and the tab is renamed *I am watching*. The page remembers: come back to any missing address later and it greets you with *"You came back. I kept your seat."*, and the home page reports your soul as not returned.
+8. **She doesn't let go.** Back on the 404, the Static Queen speaks one last time: *"The page is free. But I still have your soul. And I will be watching."* The 0 in the 404 opens into her eye and follows your cursor, every pair of eyes in the stands opens at once, and the tab is renamed *I am watching*. The page remembers: come back to any missing address later and it greets you with *"You came back. I kept your seat."*, and the home page reports your soul as not returned. Each return is worse: the second time, Demon FC greets you and every pair of eyes in the stands turns to you; from the third, the page tells you that you never left.
 
 ### Controls
 
@@ -110,6 +110,6 @@ Then open `http://localhost:3000/` for the home page and `http://localhost:3000/
 
 - **Inspiration:** the demons, the Static Queen's possession and the half-demon form owe a lot to *Black Clover*, and the demons evolving mid-match owes a lot to *Blue Lock*. The characters here are original designs, not taken from either series.
 - **AI assistance:** the code, game, transitions, sound design, voice processing, copy and this README were written with **Claude** (Anthropic's AI assistant), directed by the team during the hackathon.
-- **Illustrations:** the two scenes (the 404 football and the 4–4 match) were supplied by the team.
+- **Illustrations:** the two scenes (the 404 football and the 4–4 match) were generated with ChatGPT 6.2 Astra, directed by the team.
 - **Voice:** lines synthesised with the open-source [Flite](http://www.festvox.org/flite/) speech engine and processed with [FFmpeg](https://ffmpeg.org/) (pitch shifting, distortion and echo). All other sounds are generated live with the Web Audio API.
 - **Fonts:** [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono), via Google Fonts (SIL Open Font License).
