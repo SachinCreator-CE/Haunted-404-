@@ -81,14 +81,32 @@ Small things, so the page never feels quite empty:
 
 ```
 index.html        Home page: a way into the 404, and this README explained
-404.html          The haunted 404, the tape and the game (one self-contained file)
-sw.js             Offline support
+404.html          The haunted 404's markup: the 404 screen, the tape, the game panels
+css/
+  404.css         Styles for the 404, the tape and the game HUD
+  home.css        Styles for the home page
+js/
+  404.js          Everything the 404 does, in one plain script (see below)
+  home.js         The home page's address box, soul status and offline support
+sw.js             Offline support (service worker)
 assets/
   intro*.webp     404 scene
   match*.webp     4–4 match scene
   og.jpg          Link preview image
   voice/*.mp3     Demon voice lines
 ```
+
+### Reading the code
+
+There is no build step and no library: open the files and they are what runs. `js/404.js` starts with a table of contents and is laid out in reading order, one section per part of the experience:
+
+- **The 404 itself:** the missing path, the copy in three languages, the guess at where you meant to go, and the ways out (home, back, the address box).
+- **Atmosphere:** the tape timecode, embers, film grain and static, and the sound, which is synthesised live with the Web Audio API (drones, wind, crowd, thunder, heartbeat). Only the voice lines are recordings.
+- **The tape and the match:** play and rewind transitions, the pitch in world units, the match state and simulation, Demon FC's evolution, and the drawing (baked sprite frames, the crowd, colour grading).
+- **The Red Card fight:** a side-on fighter built from forward kinematics, with poses as joint angles, combos, parry and dodge windows, and style ranks. Then the Static Queen's possession, the axe, the last light, and the restored pitch.
+- **The haunting:** eyes in the stands, her eye in the ball, the tab title, the ending, and return visits that get worse each time.
+
+Every section opens with a comment saying what it does, and names follow the story, for example `startPossession`, `startFinisher`, `restorePitch` and `epilogue`.
 
 ## Run it locally
 

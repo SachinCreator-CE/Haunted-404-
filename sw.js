@@ -1,10 +1,14 @@
 /* Demon Cup service worker: keeps the haunted 404 working with no connection.
    Navigations go to the network first; when the network is gone, the home page or the 404 comes from the cache. */
-const CACHE = 'demon-cup-v19';
+const CACHE = 'demon-cup-v20';
 const CORE = [
   "/",
   "/index.html",
   "/404.html",
+  "/css/404.css",
+  "/js/404.js",
+  "/css/home.css",
+  "/js/home.js",
   "/assets/intro.webp",
   "/assets/intro-960.webp",
   "/assets/match.webp",
