@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090b">
+<title>Demon Cup · The Last Transmission</title>
+<meta name="description" content="A haunted football 404 page for the haX.baby 404 Hackathon. Visit a page that doesn't exist and watch the last transmission.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Demon Cup · The Last Transmission">
+<meta property="og:description" content="A haunted football 404 page. Visit a page that doesn't exist and watch the last transmission.">
+<meta property="og:image" content="https://haunted-404.vercel.app/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2308090b'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23f0dcc0' stroke-width='4'/%3E%3Cpath d='M27 22l14 10-14 10z' fill='%23ff5a36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one readable column. A short intro and one big way into the 404, then the README explained section by section. */
+:root{
+  color-scheme:dark;
+  --bg:#0a0b0d; --panel:#111216; --line:#ffffff1a; --ink:#f3ede3; --muted:#c9c0b4; --dim:#8a8175;
+  --paper:#f0dcc0; --ember:#efab75;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Helvetica Neue",Arial,sans-serif}
+a{color:var(--paper);text-underline-offset:3px}
+:focus-visible{outline:2px solid #ffc27f;outline-offset:3px}
+.col{max-width:760px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+
+header{display:flex;align-items:center;gap:10px;margin-bottom:56px}
+.mark{font:italic 400 18px/1 var(--serif);color:#f2d3ae;border:1px solid #bba584;border-radius:3px 3px 45% 45%;padding:5px 6px 6px}
+.brand{font-size:11px}
+.tag{margin-left:auto;font-size:10px;color:var(--dim)}
+
+.kicker{font-size:11px;color:var(--ember);margin:0 0 12px}
+h1{margin:0;font:italic 400 clamp(46px,9vw,80px)/.95 var(--serif);letter-spacing:-.02em}
+.intro{margin:18px 0 0;font-size:18px;color:var(--muted)}
+.enter{display:inline-flex;align-items:center;gap:18px;margin-top:28px;min-height:54px;padding:0 22px;background:var(--paper);color:#17120d;text-decoration:none;font-size:12px;border-radius:2px}
+.enter:hover{background:#fff1dc}
+.enter svg{width:13px;height:13px}
+.hint{margin:12px 0 0;font-size:13px;color:var(--dim)}
+.hint code{font-size:12px}
+.soul{margin:22px 0 0;font-size:11px;color:#c58cff;display:flex;align-items:center;gap:10px}
+.soul svg{width:26px;height:13px;flex:none}
+
+h2{margin:64px 0 14px;font:italic 400 clamp(30px,5vw,40px)/1.05 var(--serif);letter-spacing:-.01em;scroll-margin-top:20px}
+h2 + p{margin-top:0}
+p{color:var(--muted);margin:0 0 14px}
+ol,ul{color:var(--muted);padding-left:22px;margin:0 0 14px}
+li{margin:0 0 8px}
+li strong,p strong{color:var(--ink);font-weight:600}
+code{font-family:var(--mono);font-size:.85em;color:var(--paper);background:#ffffff10;border:1px solid #ffffff1c;padding:1px 6px;border-radius:2px}
+.table{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:2px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 10px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--dim);background:var(--panel)}
+td{color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--ink)}
+.ok{color:#8fdc9e;font-weight:600}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:14px 16px;overflow-x:auto;font:13px/1.6 var(--mono);color:var(--muted);margin:0 0 14px}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 22px;font-size:10px;color:var(--dim)}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--paper)}
+</style>
+</head>
+<body>
+<div class="col">
+  <header>
+    <span class="mark" aria-hidden="true">DC</span><span class="brand mono">Demon Cup</span>
+    <span class="tag mono">haX.baby 404 Hackathon</span>
+  </header>
+
+  <main>
+    <p class="kicker mono">Theme · The Last Transmission</p>
+    <h1>The lost fixture</h1>
+    <p class="intro">A haunted football 404 page. Go to any address on this site that doesn't exist and the broadcast from the Hollow Ground cuts in: the last tape of a 4–4 match, and a match you have to finish yourself against eleven demons.</p>
+    <a class="enter mono" href="/the-lost-fixture">Take me to the 404 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></a>
+    <p class="hint">Or type any made-up address after the site name, like <code>/where-am-i</code>. Turn your sound on.</p>
+    <p class="soul mono" hidden><svg viewBox="0 0 52 26" aria-hidden="true"><path d="M2 13Q26-6 50 13Q26 32 2 13z" fill="#140a1c" stroke="#a070ff" stroke-width="2"/><circle cx="26" cy="13" r="7" fill="#9b5cff"/><ellipse cx="26" cy="13" rx="1.8" ry="6" fill="#050008"/></svg><span>Soul status: not returned. Something on the 404 is still watching.</span></p>
+
+    <h2 id="case">The brief, and how it's met</h2>
+    <div class="table">
+      <table>
+        <thead><tr><th>Rule</th><th>How</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>Served on any missing route</td><td><code>404.html</code> sits at the site root, so the host serves it for every path that doesn't match a file.</td><td class="ok">Kept</td></tr>
+          <tr><td>A real <code>404</code>, not a <code>200</code> in a costume</td><td>Because it's the host's <code>404.html</code>, missing routes answer with HTTP <code>404</code>. Only this home page answers <code>200</code>.</td><td class="ok">Kept</td></tr>
+          <tr><td>A way home, back, or to search</td><td><strong>Back to home</strong>, <strong>Home</strong>, <strong>Go back</strong> and <strong>Go to an address</strong> box (type anything after <code>haunted-404.vercel.app/</code>) sit on the 404 screen. There's a Home button during the match and on the full-time and win screens.</td><td class="ok">Kept</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The 404 also explains the error in plain words, in English, Hindi and Spanish, and suggests where you probably meant to go, based on the broken address.</p>
+
+    <h2 id="how">What happens on the 404</h2>
+    <ol>
+      <li><strong>Signal lost.</strong> The page names the address you tried and gives you Back to home, Go back and an address box.</li>
+      <li><strong>Play the last tape.</strong> The camera kicks into the ball, the screen tears into static and the last frame of the match locks in. A demon speaks: <em>"There you are. I can see you."</em></li>
+      <li><strong>Press Space, or tap the picture, to finish the match.</strong> Dribble past Demon FC, beat the antlered keeper and score three before 90+7. Win, and the signal comes back with a <strong>Take me home</strong> button.</li>
+      <li><strong>At 5–4 the demons evolve.</strong> Fail twice more and something older takes your soul and gives you its power.</li>
+      <li><strong>At 7–4 the Red Card comes.</strong> A red demon eats all of Demon FC and fights you side-on with a giant sword and fireballs. Bare-handed, you can't hurt him.</li>
+      <li><strong>Half demon.</strong> When you fall, the Static Queen takes half your body and hands you a shadow axe. Now he bleeds.</li>
+      <li><strong>The last light.</strong> The axe drains the stadium's light into one huge ball of energy and throws it at him. The signal comes back, the pitch comes alive again, and the skeletons in the stands turn back into people.</li>
+    </ol>
+
+    <h2 id="controls">Controls</h2>
+    <div class="table">
+      <table>
+        <thead><tr><th></th><th>Keyboard</th><th>Touch</th></tr></thead>
+        <tbody>
+          <tr><td>Start the tape, then the match</td><td>Space or Enter</td><td>Tap Play, then tap the picture</td></tr>
+          <tr><td>Dribble</td><td>Arrow keys or WASD</td><td>Drag the left stick</td></tr>
+          <tr><td>Shoot</td><td>Hold Space, release</td><td>Hold Shoot, release</td></tr>
+          <tr><td>Aim for a corner</td><td>Hold ↑ or ↓ while shooting</td><td>Push the stick up or down</td></tr>
+          <tr><td>Leave the match</td><td>Esc, or the Leave button</td><td>The Leave button</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In the fight with the Red Card:</p>
+    <div class="table">
+      <table>
+        <thead><tr><th></th><th>Keyboard</th><th>Touch</th></tr></thead>
+        <tbody>
+          <tr><td>Move</td><td>← → or A D</td><td>◀ ▶</td></tr>
+          <tr><td>Jump over fireballs and the fire wave</td><td>↑ or W</td><td>▲</td></tr>
+          <tr><td>Punch (press again to combo), or swing the axe once you have it</td><td>J, Z or Space</td><td>Punch / Axe</td></tr>
+          <tr><td>Kick (press again for a roundhouse)</td><td>K or X</td><td>Kick</td></tr>
+          <tr><td>Block (not the overhead smash); tap it just as he hits to parry</td><td>Hold L, ↓ or S</td><td>Hold Block</td></tr>
+          <tr><td>Dodge roll, through his attacks</td><td>Shift or U</td><td>Dodge</td></tr>
+          <tr><td>Shadow attack, when the meter is full</td><td>E or Q</td><td>Shadow</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="extras">Extras</h2>
+    <ul>
+      <li><strong>Works offline.</strong> After your first visit, the 404 and the game still load with no connection.</li>
+      <li><strong>Sound, with a mute.</strong> The Sound button in the header mutes everything at once.</li>
+      <li><strong>It knows the way back.</strong> The 404 guesses which part of the site the broken address was after and offers a link.</li>
+      <li><strong>Lost in three languages.</strong> An EN · हिंदी · ES switch translates the help text and navigation.</li>
+      <li><strong>A secret for the curious.</strong> An old remote-control code still works on the 404 screen.</li>
+      <li><strong>Tape 7, for judges in a hurry.</strong> Type <code>777</code> on the 404, or visit <a href="/777"><code>/777</code></a>, and Play skips straight to 7–4 and the Red Card.</li>
+    </ul>
+
+    <h2 id="haunting">The haunting</h2>
+    <ul>
+      <li>Sit still on the 404 and eyes open in the dark stands. Move, and they close.</li>
+      <li>The headline sometimes flickers into something else. Switch tabs and the tab begs you to come back.</li>
+      <li>With sound on: a drone and wind through the stands, whispers that move from ear to ear, a crowd that goes silent when you step into their box, a heartbeat in the last 20 seconds, and a referee's whistle.</li>
+      <li>In the match the floodlights sometimes fail, and only the demons' eyes are left. When lightning flashes, look up.</li>
+      <li>Win, and the Static Queen keeps your soul. The 404 watches you after that, and remembers you when you come back.</li>
+    </ul>
+
+    <h2 id="access">Accessibility and performance</h2>
+    <ul>
+      <li>Every control is a real button or link, works from the keyboard and shows a visible focus ring.</li>
+      <li>Every spoken line is shown as a caption, and the game is labelled for screen readers.</li>
+      <li>With reduced motion switched on in your system settings, the transitions become instant scene changes, and the flickers, glitches, blackouts and shake are switched off.</li>
+      <li>Pictures are WebP with smaller versions for phones, the voice lines only load after you press Play, and heavy effects switch off on slow devices.</li>
+    </ul>
+
+    <h2 id="files">Files</h2>
+    <pre>index.html       this page
+404.html         the haunted 404, the tape and the game
+sw.js            offline support
+README.md        this explanation, for the repository
+assets/          the two scenes, the link preview and the demon voice lines</pre>
+    <p>To run it locally, use a static server that serves <code>404.html</code> for missing paths, such as <code>npx serve .</code>. To deploy, put this folder on Vercel, Netlify or GitHub Pages with <code>404.html</code> at the top level.</p>
+
+    <h2 id="made">Credits and AI disclosure</h2>
+    <ul>
+      <li><strong>AI assistance:</strong> the code, the game, the transitions, the sound design, the voice processing and the copy were written with Claude, Anthropic's AI assistant, directed by the team during the hackathon.</li>
+      <li><strong>Illustrations:</strong> the two scenes, the 404 football and the 4–4 match, were supplied by the team.</li>
+      <li><strong>Voice:</strong> lines synthesised with the open-source <a href="http://www.festvox.org/flite/">Flite</a> speech engine and processed with <a href="https://ffmpeg.org/">FFmpeg</a>. All other sounds are generated live in the browser.</li>
+      <li><strong>Fonts:</strong> Instrument Serif and JetBrains Mono, from Google Fonts.</li>
+    </ul>
+  </main>
+
+  <footer class="mono">
+    <span>Demon Cup · CH 404</span>
+    <a href="/the-lost-fixture">Visit the 404</a>
+    <a href="#case">The brief</a>
+    <a href="#controls">Controls</a>
+    <a href="#made">Credits · AI disclosure</a>
+  </footer>
+</div>
+<script>
+try { if (localStorage.getItem('hkSoul') === '1') document.querySelector('.soul').hidden = false; } catch (e) {}
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('/sw.js').catch(() => {});
+</script>
+</body>
+</html>
