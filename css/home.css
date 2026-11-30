@@ -1,0 +1,298 @@
+/* Demon Cup · styles for the home page (index.html). */
+
+/* Layout: one readable column. A short intro and one big way into the 404, then the README explained section by section. */
+:root {
+  color-scheme: dark;
+  --bg: #0a0b0d;
+  --panel: #111216;
+  --line: #ffffff1a;
+  --ink: #f3ede3;
+  --muted: #c9c0b4;
+  --dim: #8a8175;
+  --paper: #f0dcc0;
+  --ember: #efab75;
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.6 'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
+a {
+  color: var(--paper);
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 2px solid #ffc27f;
+  outline-offset: 3px;
+}
+.col {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: max(28px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+    calc(48px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+.mono {
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 56px;
+}
+.mark {
+  font: italic 400 18px/1 var(--serif);
+  color: #f2d3ae;
+  border: 1px solid #bba584;
+  border-radius: 3px 3px 45% 45%;
+  padding: 5px 6px 6px;
+}
+.brand {
+  font-size: 11px;
+}
+.tag {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--dim);
+}
+
+.kicker {
+  font-size: 11px;
+  color: var(--ember);
+  margin: 0 0 12px;
+}
+h1 {
+  margin: 0;
+  font: italic 400 clamp(46px, 9vw, 80px)/0.95 var(--serif);
+  letter-spacing: -0.02em;
+}
+.intro {
+  margin: 18px 0 0;
+  font-size: 18px;
+  color: var(--muted);
+}
+.enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 28px;
+  min-height: 54px;
+  padding: 0 22px;
+  background: var(--paper);
+  color: #17120d;
+  text-decoration: none;
+  font-size: 12px;
+  border-radius: 2px;
+}
+.enter:hover {
+  background: #fff1dc;
+}
+.enter svg {
+  width: 13px;
+  height: 13px;
+}
+.hint {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--dim);
+}
+.hint code {
+  font-size: 12px;
+}
+/* the second way in: an address bar for a page that doesn't exist */
+.or {
+  margin: 28px 0 9px;
+  font-size: 10px;
+  color: var(--dim);
+}
+.addr {
+  display: flex;
+  align-items: stretch;
+  max-width: 540px;
+  min-height: 50px;
+  border: 1px solid #ffffff33;
+  border-radius: 2px;
+  background: var(--panel);
+}
+.addr:focus-within {
+  border-color: #ffc27f;
+}
+.addr-pre {
+  display: flex;
+  align-items: center;
+  padding: 0 0 0 14px;
+  font: 13px var(--mono);
+  color: var(--dim);
+  white-space: nowrap;
+  cursor: text;
+}
+.addr input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font:
+    16px 'Helvetica Neue',
+    Arial,
+    sans-serif;
+  padding: 0 12px 0 1px;
+  outline: none;
+}
+.addr input::placeholder {
+  color: #8a8175;
+}
+.addr button {
+  flex: none;
+  min-width: 66px;
+  background: #ffffff12;
+  color: var(--paper);
+  border: 0;
+  border-left: 1px solid #ffffff33;
+  font-size: 11px;
+  cursor: pointer;
+}
+.addr button:hover {
+  background: #ffffff24;
+  color: #fff;
+}
+@media (max-width: 420px) {
+  .addr-pre .host {
+    display: none;
+  }
+  .addr-pre {
+    padding-left: 12px;
+  }
+}
+.soul {
+  margin: 22px 0 0;
+  font-size: 11px;
+  color: #c58cff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.soul svg {
+  width: 26px;
+  height: 13px;
+  flex: none;
+}
+.soul[hidden] {
+  display: none;
+}
+
+h2 {
+  margin: 64px 0 14px;
+  font: italic 400 clamp(30px, 5vw, 40px)/1.05 var(--serif);
+  letter-spacing: -0.01em;
+  scroll-margin-top: 20px;
+}
+h2 + p {
+  margin-top: 0;
+}
+p {
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+ol,
+ul {
+  color: var(--muted);
+  padding-left: 22px;
+  margin: 0 0 14px;
+}
+li {
+  margin: 0 0 8px;
+}
+li strong,
+p strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  color: var(--paper);
+  background: #ffffff10;
+  border: 1px solid #ffffff1c;
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+.table {
+  overflow-x: auto;
+  margin: 0 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+th,
+td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+th {
+  font: 700 10px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--dim);
+  background: var(--panel);
+}
+td {
+  color: var(--muted);
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+td:first-child {
+  color: var(--ink);
+}
+.ok {
+  color: #8fdc9e;
+  font-weight: 600;
+}
+pre {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font: 13px/1.6 var(--mono);
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+footer {
+  margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-size: 10px;
+  color: var(--dim);
+}
+footer a {
+  color: var(--dim);
+  text-decoration: none;
+}
+footer a:hover {
+  color: var(--paper);
+}
