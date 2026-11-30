@@ -68,11 +68,15 @@ npx serve .
 
 Then open `http://localhost:3000/` for the home page and `http://localhost:3000/anything` for the 404. (Python's `http.server` does not use `404.html`, so the 404 won't show there.)
 
+## Deploy on Vercel
 
+1. Push this folder to a GitHub repository so `index.html` and `404.html` sit at the top level.
+2. In Vercel: **Add New → Project**, import the repository, Framework Preset **Other**, no build command.
+3. Deploy, then test `https://your-project.vercel.app/anything-made-up`.
 
 ## Credits and AI disclosure
 
 - **AI assistance:** the code, game, transitions, sound design, voice processing, copy and this README were written with **Claude** (Anthropic's AI assistant), directed by the team during the hackathon.
-- **Illustrations:** the two scenes (the 404 football and the 4–4 match) were supplied by the chatgpt 6.2 astra.
+- **Illustrations:** the two scenes (the 404 football and the 4–4 match) were supplied by the team.
 - **Voice:** lines synthesised with the open-source [Flite](http://www.festvox.org/flite/) speech engine and processed with [FFmpeg](https://ffmpeg.org/) (pitch shifting, distortion and echo). All other sounds are generated live with the Web Audio API.
 - **Fonts:** [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono), via Google Fonts (SIL Open Font License).
