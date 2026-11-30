@@ -1,6 +1,6 @@
 /* Demon Cup service worker: keeps the haunted 404 working with no connection.
    Navigations go to the network first; when the network is gone, the home page or the 404 comes from the cache. */
-const CACHE = 'demon-cup-v4';
+const CACHE = 'demon-cup-v18';
 const CORE = [
   "/",
   "/index.html",
@@ -33,7 +33,19 @@ const CORE = [
   "/assets/voice/timeupwon.mp3",
   "/assets/voice/whisper.mp3",
   "/assets/voice/win1.mp3",
-  "/assets/voice/win2.mp3"
+  "/assets/voice/win2.mp3",
+  "/assets/voice/qfree.mp3",
+  "/assets/voice/qsoul.mp3",
+  "/assets/voice/qwatch.mp3",
+  "/assets/voice/qback.mp3",
+  "/assets/voice/qalways.mp3",
+  "/assets/voice/rcintro.mp3",
+  "/assets/voice/rchands.mp3",
+  "/assets/voice/rckneel.mp3",
+  "/assets/voice/rcenrage.mp3",
+  "/assets/voice/rccard.mp3",
+  "/assets/voice/rcdie.mp3",
+  "/assets/voice/rcwin.mp3"
 ];
 
 self.addEventListener('install', e => {
