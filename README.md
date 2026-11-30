@@ -108,6 +108,7 @@ Then open `http://localhost:3000/` for the home page and `http://localhost:3000/
 
 ## Credits and AI disclosure
 
+- **Inspiration:** the demons, the Static Queen's possession and the half-demon form owe a lot to *Black Clover*, and the demons evolving mid-match owes a lot to *Blue Lock*. The characters here are original designs, not taken from either series.
 - **AI assistance:** the code, game, transitions, sound design, voice processing, copy and this README were written with **Claude** (Anthropic's AI assistant), directed by the team during the hackathon.
 - **Illustrations:** the two scenes (the 404 football and the 4–4 match) were supplied by the team.
 - **Voice:** lines synthesised with the open-source [Flite](http://www.festvox.org/flite/) speech engine and processed with [FFmpeg](https://ffmpeg.org/) (pitch shifting, distortion and echo). All other sounds are generated live with the Web Audio API.
