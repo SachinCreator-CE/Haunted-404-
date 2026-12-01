@@ -842,6 +842,8 @@ const VOICE = {
   'Go, then. We will be waiting in the static.': 'timeupwon',
   'Your soul. Give it to me.': 'soul1',
   'Now. Take my power.': 'soul2',
+  'Bare hands against a sword? How pathetic.': 'qmock',
+  'Now you have merged 70% with the demon.': 'qmerge',
   'Enough. Now see what we really are.': 'evolve',
   'Yes. Let the darkness in. Let it eat you.': 'consume',
   'Behind you...': 'whisper',
@@ -7567,7 +7569,7 @@ function startPossession() {
   setTicker('Possessed', [
     'He cannot be hurt by hands',
     'Something older is here',
-    'She is taking half of you',
+    'She is taking 70% of you',
     'Do not look into her eyes',
   ]);
   $('.status-text').textContent = 'Possessed';
@@ -7582,22 +7584,22 @@ function updatePossession(dt) {
   const t = c.t;
   const cr = (x) => t0 < x && t >= x,
     ease = (x) => (x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x));
-  c.dark = 0.7 * ease(t / 0.8) * (1 - ease((t - 6) / 0.8));
-  G.lordEyes = ease((t - 0.7) / 0.4) * (1 - ease((t - 4) / 0.5));
-  G.lord = ease((t - 1.1) / 1.1) * (1 - ease((t - 3.4) / 0.9));
+  c.dark = 0.7 * ease(t / 0.8) * (1 - ease((t - 8.6) / 0.8));
+  G.lordEyes = ease((t - 0.7) / 0.4) * (1 - ease((t - 5.4) / 0.5));
+  G.lord = ease((t - 1.1) / 1.1) * (1 - ease((t - 4.8) / 0.9));
   G.wing = ease((t - 1.5) / 1);
   c.rise = ease((t - 1.1) / 1.4);
-  c.merge = ease((t - 3) / 1.2);
-  G.beam = t > 2.9 && t < 4.3 ? 1 : 0;
+  c.merge = ease((t - 4.4) / 1.2);
+  G.beam = t > 4.3 && t < 5.7 ? 1 : 0;
   b.face = Math.sign(p.x - b.x) || b.face;
   if (cr(0.6)) heartbeat();
   if (cr(1.2)) {
     thunder(0.6);
     growl(1.6, 1.1);
   }
-  if (cr(1.0)) speak('Your soul. Give it to me.', { force: true, who: 'The Static Queen' });
-  if (cr(3.9)) speak('Now. Take my power.', { force: true, who: 'The Static Queen' });
-  if (t > 2.9 && t < 4.3 && F.qA)
+  if (cr(0.9)) speak('Bare hands against a sword? How pathetic.', { force: true, who: 'The Static Queen' });
+  if (cr(5.6)) speak('Now you have merged 70% with the demon.', { force: true, who: 'The Static Queen' });
+  if (t > 4.3 && t < 5.7 && F.qA)
     for (let i = 0; i < (lowFx ? 2 : 6); i++) {
       const sx = F.qA.x + rnd(-30, 30),
         sy0 = F.qA.headY + rnd(0, 80),
@@ -7614,7 +7616,7 @@ function updatePossession(dt) {
         c: i % 2 ? '#b07aff' : '#e8d8ff',
       });
     }
-  if (cr(4.05)) {
+  if (cr(5.45)) {
     startAct(p, 'getup', {
       dur: 0.6,
       keys: [
@@ -7624,8 +7626,8 @@ function updatePossession(dt) {
     });
     p.inv = 3;
   }
-  F.half = ease((t - 4.35) / 0.5);
-  if (cr(4.4)) {
+  F.half = ease((t - 5.75) / 0.5);
+  if (cr(5.8)) {
     p.hp = 100;
     p.lag = 100;
     p.en = 60;
@@ -7646,7 +7648,7 @@ function updatePossession(dt) {
       ],
     });
   }
-  if (t >= 6.9) {
+  if (t >= 9.6) {
     F.cut = null;
     F.qA = null;
     F.phase = 2;
@@ -7658,8 +7660,14 @@ function updatePossession(dt) {
     G.lordEyes = 0;
     G.wing = 0;
     G.beam = 0;
-    setTicker('Half demon', ['The Queen fights inside you', 'Now he bleeds', 'Swing the axe', 'Finish him']);
-    $('.status-text').textContent = 'Half demon';
+    setTicker('70% demon', [
+      'Merged 70% with the demon',
+      'The Queen fights inside you',
+      'Now he bleeds',
+      'Swing the axe',
+      'Finish him',
+    ]);
+    $('.status-text').textContent = '70% demon';
   }
 }
 /* act three: the axe drinks the stadium's light and throws it at him */
@@ -8457,7 +8465,7 @@ function finishFight(won) {
       $('.go-kick').textContent = 'Red card · sent off';
       $('.go-title').textContent = 'The Red Card wins';
       $('.go-line').textContent =
-        'Even half demon, he cut you down. Fight him again: block the slashes, jump the fireballs and the fire wave, and save your shadow for when he staggers.';
+        'Even 70% demon, he cut you down. Fight him again: block the slashes, jump the fireballs and the fire wave, and save your shadow for when he staggers.';
       gOver.hidden = false;
       G.canRestart = true;
       $('.again').focus({ preventScroll: true });
@@ -9162,7 +9170,7 @@ function drawFightHud(F) {
   gx.textBaseline = 'top';
   gx.fillStyle = 'rgba(240,226,212,.9)';
   gx.textAlign = 'left';
-  gx.fillText(F.half ? 'YOU · HALF DEMON' : 'YOU · SHADOW FORM', m, y + h + 6);
+  gx.fillText(F.half ? 'YOU · 70% DEMON' : 'YOU · SHADOW FORM', m, y + h + 6);
   gx.textAlign = 'right';
   gx.fillStyle = '#ffb3a0';
   gx.fillText(
@@ -9256,11 +9264,11 @@ function drawFightHud(F) {
     else big('Fight', '', Math.min(1, F.intro * 3), '#f5efe5', '#9b5cff');
   }
   if (F.result === 'win') big('Sent off', 'The signal is coming back', Math.min(1, F.endT * 1.5), '#f5efe5', '#ff3a1a');
-  if (F.cut && F.cut.t > 4.5)
+  if (F.cut && F.cut.t > 5.9)
     big(
-      'Half demon',
-      'The Static Queen fights inside you',
-      Math.min(1, (F.cut.t - 4.5) * 2, (6.9 - F.cut.t) * 2),
+      '70% demon',
+      'Merged with the Static Queen',
+      Math.min(1, (F.cut.t - 5.9) * 2, (9.6 - F.cut.t) * 2),
       '#e8d8ff',
       '#8a3cff',
     );
