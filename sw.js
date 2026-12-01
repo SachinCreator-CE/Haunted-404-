@@ -1,6 +1,6 @@
 /* Demon Cup service worker: keeps the haunted 404 working with no connection.
    Navigations go to the network first; when the network is gone, the home page or the 404 comes from the cache. */
-const CACHE = 'demon-cup-v21';
+const CACHE = 'demon-cup-v22';
 const CORE = [
   "/",
   "/index.html",
@@ -28,6 +28,8 @@ const CORE = [
   "/assets/voice/see.mp3",
   "/assets/voice/soul1.mp3",
   "/assets/voice/soul2.mp3",
+  "/assets/voice/qmock.mp3",
+  "/assets/voice/qmerge.mp3",
   "/assets/voice/tackle1.mp3",
   "/assets/voice/tackle2.mp3",
   "/assets/voice/tackle3.mp3",
